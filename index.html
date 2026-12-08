@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TASKO Amsterdam</title>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#(need-help|earn|results)$/.test(location.hash))document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quick, streetwise, neighbourly — a student startup talking to Amsterdam
+   IDEA: the live task map — tasks pop up as pins on the canal rings, like the app itself
+   PICTURE: dark canal-ring map with pins dropping + a phone notification card
+   COLOUR and TYPE: black + TASKO lime + white, Archivo expanded for display, Archivo for text
+   LAYOUT: dark hero, light "how it works", dark tasks, split choice, full-screen survey flow */
+:root{color-scheme:dark;--k:#000;--k2:#121212;--k3:#1d1d1d;--lime:#b6ff2e;--lime2:#8fdc00;--w:#fff;--paper:#f3f4ee;--grey:#9a9a9a;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{position:relative;width:100%}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,54px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:700 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s,background .2s}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn.lime{background:var(--lime);color:#000;box-shadow:0 0 0 0 rgba(182,255,46,.5)}
+.btn.lime:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 40px -8px rgba(182,255,46,.7)}
+.btn.ghost{background:transparent;color:var(--w);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--w)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+/* intro: the bolt "switches on" the site (first visit only) */
+.sp,.wipe{display:none}
+html.intro .sp{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#000;animation:spOut .01s 2.1s forwards}
+@keyframes spOut{to{visibility:hidden}}
+.sp .mark{position:relative;display:flex;align-items:center;gap:clamp(10px,2.4vw,18px)}
+.sp .bolt{width:clamp(58px,15vw,96px);height:auto;overflow:visible}
+.sp .ol{fill:none;stroke:var(--lime);stroke-width:1.1;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:drawB .55s cubic-bezier(.6,0,.3,1) .1s forwards}
+.sp .fl{fill:var(--lime);opacity:0;transform-origin:50% 50%;transform-box:fill-box;animation:charge .35s cubic-bezier(.2,1.6,.4,1) .62s forwards}
+.sp .bolt{animation:zapB .5s .62s}
+@keyframes drawB{to{stroke-dashoffset:0}}
+@keyframes charge{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes zapB{0%{filter:none}35%{filter:drop-shadow(0 0 26px rgba(182,255,46,.95))}100%{filter:drop-shadow(0 0 6px rgba(182,255,46,.3))}}
+.sp .spk{position:absolute;left:clamp(29px,7.5vw,48px);top:50%;width:0;height:0}
+.sp .spk i{position:absolute;width:3px;height:16px;border-radius:3px;background:var(--lime);opacity:0;transform-origin:50% 0;animation:spark .5s cubic-bezier(.2,.8,.2,1) .66s forwards}
+@keyframes spark{0%{opacity:1;transform:rotate(var(--a)) translateY(18px) scaleY(.3)}100%{opacity:0;transform:rotate(var(--a)) translateY(70px) scaleY(1)}}
+.sp .word{display:flex;overflow:hidden;font:900 clamp(46px,13vw,104px)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:#fff;max-width:0;animation:openW .45s cubic-bezier(.6,0,.2,1) .85s forwards}
+@keyframes openW{to{max-width:4.2em}}
+.sp .word span{display:inline-block;transform:translateY(110%);animation:up .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+.sp .word span:nth-child(1){animation-delay:.95s}.sp .word span:nth-child(2){animation-delay:1s}.sp .word span:nth-child(3){animation-delay:1.05s}.sp .word span:nth-child(4){animation-delay:1.1s}.sp .word span:nth-child(5){animation-delay:1.15s}
+.sp .tl{position:absolute;left:-40px;right:-40px;top:calc(100% + 14px);text-align:center;font:600 clamp(13px,3.4vw,16px) Archivo,sans-serif;color:#bdbdbd;opacity:0;white-space:nowrap;animation:fade .4s 1.3s forwards}
+.sp .skip{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#666;opacity:0;animation:fade .4s .4s forwards}
+html.intro .wipe{display:block;position:fixed;inset:0;z-index:101;background:var(--lime);transform:translateY(100%);pointer-events:none;animation:wipeU .75s cubic-bezier(.75,0,.2,1) 1.55s forwards}
+html.intro .wipe.b{background:#000;z-index:102;animation-delay:1.68s}
+@keyframes wipeU{0%{transform:translateY(100%)}50%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+/* the hero waits for the intro */
+html.intro .hero h1 span:nth-child(1) b{animation-delay:2.15s}html.intro .hero h1 span:nth-child(2) b{animation-delay:2.27s}html.intro .hero h1 span:nth-child(3) b{animation-delay:2.39s}
+html.intro .hero p.lead{animation-delay:2.55s}html.intro .hero .cta{animation-delay:2.7s}html.intro .facts{animation-delay:2.85s}html.intro .map{animation-delay:2.3s}
+</style>
+<div class="sp" id="sp" aria-hidden="true"><div class="mark"><svg class="bolt" viewBox="-1 -1 24 28"><path class="ol" d="M13 0 0 15h8l-2 11L22 10h-9z"/><path class="fl" d="M13 0 0 15h8l-2 11L22 10h-9z"/></svg><div class="spk"><i style="--a:8deg"></i><i style="--a:44deg"></i><i style="--a:80deg"></i><i style="--a:116deg"></i><i style="--a:152deg"></i><i style="--a:188deg"></i><i style="--a:224deg"></i><i style="--a:260deg"></i><i style="--a:296deg"></i><i style="--a:332deg"></i></div><div class="word"><span>T</span><span>A</span><span>S</span><span>K</span><span>O</span></div><div class="tl">Your time. Your tasks. Your money.</div></div></div>
+<div class="wipe"></div><div class="wipe b"></div>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s}
+nav.solid{background:rgba(0,0,0,.97);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-stretch:125%;font-size:22px;color:var(--w);text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:22px;height:26px;animation:zap 3.2s ease-in-out infinite}
+@keyframes zap{0%,86%,100%{transform:none;filter:none}90%{transform:scale(1.25) rotate(-8deg);filter:drop-shadow(0 0 8px var(--lime))}}
+nav .links{display:flex;gap:26px;font-size:15px}
+nav .links a{color:#cfcfcf;text-decoration:none}
+nav .links a:hover{color:var(--lime)}
+nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="TASKO home"><svg viewBox="0 0 22 26"><path d="M13 0 0 15h8l-2 11L22 10h-9z" fill="#b6ff2e"/></svg>TASKO</a>
+  <div class="links"><a href="#how">How it works</a><a href="#tasks">Tasks</a><a href="#join">Take the survey</a></div>
+  <a class="btn lime" href="#join">Join early</a>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;background:radial-gradient(1200px 600px at 80% 20%,rgba(182,255,46,.13),transparent 60%),var(--k)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:#ddd}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(182,255,46,.7)}100%{box-shadow:0 0 0 12px rgba(182,255,46,0)}}
+.hero h1{font-size:clamp(46px,6.6vw,92px);margin:22px 0 22px;line-height:.95}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span b{display:block;font-weight:inherit;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) b{animation-delay:.12s}
+.hero h1 span:nth-child(3) b{animation-delay:.24s;color:var(--lime)}
+@keyframes up{to{transform:none}}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#c9c9c9;max-width:34em;margin:0 0 30px;opacity:0;animation:fade .8s .5s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade .8s .7s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:42px;opacity:0;animation:fade .8s .9s forwards}
+.facts div{font-size:14px;color:var(--grey)}
+.facts strong{display:block;font-size:26px;color:var(--w);font-stretch:120%;font-weight:800}
+.map{position:relative;aspect-ratio:848/686;max-width:620px;width:100%;justify-self:end;border-radius:30px;overflow:hidden;background:#f1f0ec;box-shadow:0 0 0 8px #151515,0 0 0 9px #2c2c2c,0 50px 120px -30px rgba(182,255,46,.45);opacity:0;animation:pop 1s .3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
+.cam{position:absolute;inset:0;transform-origin:35% 45%;will-change:transform;backface-visibility:hidden;animation:breathe 16s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.1) translate(1.5%,-1%)}}
+.cam svg.city{position:absolute;inset:0;width:100%;height:100%;contain:strict}
+.cam svg.ov{pointer-events:none}
+.map.paused *,.map.paused{animation-play-state:paused!important}
+.m-pk{fill:#cdeac2;fill-rule:evenodd}.m-rd{fill:#fff;fill-rule:evenodd;stroke:#e4e2dc;stroke-width:.8}.m-wt{fill:#9bd4ef;fill-rule:evenodd}
+.m-lb text{font:600 15px Archivo,sans-serif;fill:#77756f;paint-order:stroke;stroke:#f6f5f2;stroke-width:4px;stroke-linejoin:round}
+.m-lb .b{font-size:19px;font-weight:800;fill:#2b2b2b;letter-spacing:.02em}.m-lb .pk{fill:#3f7a35}.m-lb .st{font-size:13px}
+.rt-c{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.rt{fill:none;stroke:#000;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.rt-c,.rt{stroke-dasharray:1;stroke-dashoffset:1}
+.rt-c.on,.rt.on{transition:stroke-dashoffset 1.4s cubic-bezier(.5,0,.2,1);stroke-dashoffset:0}
+.cour circle:first-child{fill:var(--lime);stroke:#000;stroke-width:3}
+.cour{opacity:0;transition:opacity .3s}.cour.on{opacity:1}
+.me .halo{fill:rgba(38,120,255,.22);transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+.me .cone{fill:url(#cone)}
+.me .dot{fill:#2678ff;stroke:#fff;stroke-width:4}
+@keyframes halo{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+.tp{position:absolute;transform:translate(-50%,-100%) scale(0);transform-origin:50% 100%;animation:drop .7s cubic-bezier(.2,1.6,.4,1) forwards;display:flex;flex-direction:column;align-items:center;transition:filter .3s}
+@keyframes drop{0%{transform:translate(-50%,-180%) scale(.3);opacity:0}100%{transform:translate(-50%,-100%) scale(1);opacity:1}}
+.tp .bub{width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center;box-shadow:0 6px 16px -4px rgba(0,0,0,.45);border:2.5px solid #fff;transition:transform .35s cubic-bezier(.2,1.5,.4,1),background .3s}
+.tp .bub svg{width:20px;height:20px}
+.tp b{margin-top:3px;padding:2px 7px;border-radius:8px;background:#fff;color:#000;font:800 11px Archivo,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.18);white-space:nowrap}
+.tp.act{z-index:3}.tp.act .bub{transform:scale(1.35);background:var(--lime)}.tp.act .bub svg *{stroke:#000}
+.tp.act b{background:#000;color:var(--lime)}
+.eta{position:absolute;transform:translate(-50%,-100%);padding:5px 10px;border-radius:999px;background:#000;color:#fff;font:700 12px Archivo,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:4;margin-top:-62px}
+.eta.on{opacity:1}
+.chip{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:#fff;color:#111;font:700 13px Archivo,sans-serif;box-shadow:0 6px 20px -6px rgba(0,0,0,.3);z-index:5}
+.chip i{width:8px;height:8px;border-radius:50%;background:#1db954;animation:ping 1.6s infinite}
+.demo{position:absolute;top:16px;right:16px;font:600 11px Archivo,sans-serif;color:#8a877f;z-index:5}
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;background:#fff;color:#111;border-radius:22px;padding:8px 14px 12px;box-shadow:0 -8px 30px -10px rgba(0,0,0,.35);transform:translateY(120%);transition:transform .6s cubic-bezier(.2,1.1,.3,1)}
+.sheet.show{transform:none}
+.sheet .hdl{width:38px;height:4px;border-radius:4px;background:#ddd;margin:0 auto 8px}
+.sheet .row{display:flex;align-items:center;gap:12px}
+.sheet .ic{flex:none;width:42px;height:42px;border-radius:14px;background:#000;display:grid;place-items:center}
+.sheet .ic svg{width:24px;height:24px}
+.sheet b{display:block;font-size:15px;line-height:1.2}
+.sheet small{color:#777;font-size:12.5px}
+.sheet .pr{margin-left:auto;text-align:right;white-space:nowrap}
+.sheet .pr strong{display:block;font:900 20px Archivo,sans-serif;font-stretch:115%}
+.sheet .pr span{display:inline-block;margin-top:2px;padding:4px 10px;border-radius:999px;background:var(--lime);color:#000;font-weight:800;font-size:12px}
+@media(max-width:520px){.demo{display:none}.chip{top:10px;left:10px;padding:6px 10px;font-size:12px}.sheet{left:8px;right:8px;bottom:8px;padding:6px 12px 9px;border-radius:18px}.sheet .hdl{margin-bottom:5px}.sheet .ic{display:none}.sheet b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet .row>div:nth-child(2){min-width:0;flex:1}.sheet .pr strong{font-size:16px}.sheet .pr span{padding:3px 8px;font-size:11px}.eta{font-size:11px;padding:4px 8px;margin-top:-50px}.tp .bub{width:28px;height:28px}.tp .bub svg{width:16px;height:16px}.tp b{font-size:10px}.m-lb .st,.m-lb text:not(.b){display:none}.sheet small{font-size:11.5px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.map{justify-self:center}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Coming soon in Amsterdam · help us shape it</span>
+      <h1><span><b>Your time.</b></span><span><b>Your tasks.</b></span><span><b>Your money.</b></span></h1>
+      <p class="lead">TASKO connects people who need small everyday tasks done with people nearby who are happy to do them. Walk a dog, pick up a parcel, carry a sofa up three Amsterdam stairs.</p>
+      <div class="cta">
+        <a class="btn lime" href="#join">Take the 2-minute survey <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="facts">
+        <div><strong>15–30 min</strong>per task</div>
+        <div><strong>5</strong>launch categories</div>
+        <div><strong>Nearby</strong>same neighbourhood</div>
+      </div>
+    </div>
+    <div class="map" id="map" aria-label="Animated map of central Amsterdam showing nearby sample tasks and a route">
+      <div class="cam" id="cam">
+        <svg class="city" viewBox="0 0 848 686" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs></defs>
+<rect width="848" height="686" fill="#f1f0ec"/>
+<path class="m-pk" d="M698 662 L682 628 L679 627 L576 665 L583 685 L596 685 L600 680 L605 685 L623 685 L633 670 L650 662 L654 665 L654 668 L637 685 L668 685 L681 676 L686 678 L698 675Z M671 640 L673 646 L667 653 L660 656 L655 653 L657 646 L663 640Z M309 509 L295 503 L283 512 L283 515 L289 522 L289 528 L280 535 L277 542 L275 543 L269 538 L258 538 L229 557 L244 591 L253 591 L271 599 L275 593 L280 592 L296 576 L305 563 L320 531 L319 523 L309 513Z M437 430 L433 434 L433 439 L444 455 L444 459 L448 462 L448 467 L473 491 L492 502 L500 503 L498 491 L492 484 L489 475 L485 473 L469 477 L463 472 L459 459 L465 451 L465 447 L444 430Z M157 419 L148 415 L139 416 L136 414 L126 419 L113 409 L101 409 L38 434 L22 436 L0 446 L0 509 L9 517 L27 518 L32 523 L32 526 L25 530 L18 539 L10 534 L0 535 L0 559 L89 523 L94 518 L120 507 L118 496 L125 492 L121 477 L141 469 L139 457 L165 442 L165 437Z M66 483 L70 480 L73 482 L83 480 L88 484 L89 490 L81 499 L71 502 L67 497 L74 488 L68 487Z M35 473 L39 476 L39 480 L35 483 L29 483 L32 491 L28 494 L23 490 L20 480 L24 477 L28 478Z M79 459 L78 464 L69 471 L64 470 L58 473 L54 470 L53 462 L57 459 L64 462 L75 456Z M113 432 L128 439 L127 445 L118 452 L109 446 L108 437Z M117 420 L113 425 L106 421 L98 429 L84 436 L77 431 L80 426 L90 423 L102 415 L106 416 L109 414Z M293 384 L270 373 L183 412 L176 412 L170 403 L163 406 L162 409 L176 437 L291 388Z M252 297 L234 305 L235 309 L249 324 L263 315 L255 305 L254 298Z"/>
+<path class="m-rd" d="M700 674 L697 678 L693 677 L679 684 L698 685 L697 683Z M405 641 L408 649 L407 650 L409 652 L408 660 L410 662 L410 685 L418 681 L448 678 L493 664 L486 664 L449 676 L414 680 L412 678 L412 662 L416 660 L414 660 L411 657 L413 654 L412 650Z M767 533 L760 535 L715 557 L717 564 L718 561 L716 559 L718 557 L743 546Z M349 428 L349 431 L352 435 L360 438 L373 438 L381 435 L384 432 L384 427 L379 418 L358 418 L352 422Z M384 429 L384 432 L382 434 L372 438 L357 437 L349 431 L352 423 L356 419 L376 418 L381 423Z M96 396 L94 399 L85 402 L80 401 L78 399 L79 398 L73 399 L33 418 L0 431 L0 433 L24 423 L30 433 L26 424 L28 421 L44 415 L75 400 L80 403 L88 403 L94 400Z M410 376 L412 378 L410 381 L416 381 L444 403 L449 409 L452 409 L459 415 L470 415 L501 421 L505 423 L506 422 L511 425 L509 429 L511 431 L513 431 L514 428 L512 426 L515 424 L518 426 L623 440 L629 443 L630 452 L629 451 L631 447 L628 387 L531 366 L527 365 L525 361 L523 363 L518 363 L482 354 L482 356 L519 364 L523 367 L520 382 L517 387 L518 391 L512 420 L510 422 L507 422 L505 420 L512 390 L509 396 L461 387 L456 384 L458 373 L460 371 L495 379 L507 380 L463 371 L459 368 L460 366 L457 368 L445 367 L443 365 L442 366 L440 364 L438 366 L439 367 L453 369 L457 372 L455 382 L453 384 L419 378 L416 374 L420 367 L421 361 L415 373 L412 376Z M515 416 L517 414 L516 412 L519 410 L534 414 L565 419 L573 422 L623 430 L628 433 L629 437 L627 439 L621 439 L527 426 L517 423 L515 421Z M450 407 L452 404 L452 400 L454 398 L503 407 L507 410 L505 419 L503 421 L499 421 L473 415 L459 414Z M576 399 L579 397 L599 403 L624 408 L628 414 L628 427 L626 429 L574 420 L572 416Z M520 392 L522 390 L525 390 L527 386 L573 396 L575 400 L571 417 L568 420 L522 411 L516 406 L518 403 L519 404 L517 400 L519 398 L520 399Z M453 395 L455 388 L458 386 L508 396 L510 399 L509 404 L506 407 L500 407 L455 398Z M580 381 L582 379 L587 379 L625 388 L627 390 L627 405 L624 407 L580 396 L578 394Z M417 381 L420 379 L450 385 L453 388 L450 404 L448 406Z M521 381 L524 379 L524 371 L527 366 L574 376 L579 379 L577 391 L574 395 L546 388 L526 385Z M54 336 L48 336 L33 343 L30 337 L27 335 L31 341 L29 345 L0 357 L0 359Z M151 324 L147 326 L147 328 L152 334 L159 350 L155 339 L151 333 L152 328 L154 326 L153 327Z M846 323 L839 325 L838 327 L841 327 L843 329 L847 343 L847 334 L844 328 L847 325Z M800 299 L809 325 L812 321 L847 311 L847 309 L810 320 L807 316 L801 296Z M847 282 L816 291 L815 293 L847 284Z M847 249 L820 258 L813 259 L815 261 L825 257 L847 251Z M812 226 L818 242 L815 246 L847 236 L845 235 L820 243 L818 241 L814 227Z M263 228 L267 235 L294 267 L265 231 L275 223 L288 216 L328 260 L289 216 L300 209 L305 208 L325 228 L339 245 L361 267 L424 336 L421 345 L423 341 L426 339 L430 343 L428 349 L430 349 L433 344 L450 348 L457 353 L458 357 L460 357 L457 354 L457 352 L460 349 L440 345 L434 341 L430 341 L404 311 L348 251 L348 248 L346 249 L344 247 L345 244 L342 245 L304 204 L300 209 L272 224 L266 229Z M550 228 L550 233 L553 235 L558 234 L613 247 L627 248 L629 252 L635 246 L668 236 L670 238 L668 240 L671 243 L671 246 L669 248 L633 259 L630 256 L628 260 L630 263 L630 269 L628 272 L630 273 L632 271 L631 263 L634 260 L672 248 L676 251 L675 255 L678 267 L680 268 L678 265 L679 262 L677 260 L678 257 L676 252 L676 248 L678 246 L739 227 L743 233 L752 263 L750 265 L743 267 L751 266 L754 269 L754 263 L744 231 L740 223 L736 227 L678 245 L675 241 L677 239 L674 236 L676 233 L734 215 L738 216 L737 213 L675 232 L672 229 L668 208 L666 209 L664 205 L662 205 L663 207 L659 210 L623 216 L578 205 L564 203 L560 200 L558 202 L559 208 L556 213 L558 213 L559 206 L561 204 L580 207 L626 218 L662 211 L666 209 L669 213 L672 232 L668 235 L633 246 L621 247 L568 235 L566 232 L561 234Z M770 155 L766 161 L765 170 L767 168 L767 161 L771 156 L778 161 L780 170 L781 165 L779 160 L774 155Z M0 155 L8 174 L5 178 L0 180 L0 183 L8 179 L11 181 L26 216 L3 228 L0 223 L0 230 L9 247 L7 249 L9 249 L12 247 L4 234 L3 230 L5 228 L26 219 L34 234 L32 241 L36 238 L36 235 L29 220 L29 216 L24 209 L12 181 L12 178 L15 175 L22 172 L20 170 L11 175 L8 172 L2 155Z M212 138 L212 141 L210 143 L215 156 L202 163 L215 158 L218 161 L226 179 L204 190 L201 193 L205 192 L217 207 L224 221 L227 233 L230 236 L236 236 L241 233 L245 239 L245 241 L234 250 L231 256 L231 270 L234 276 L239 281 L247 284 L240 281 L234 275 L230 262 L234 251 L245 242 L251 254 L257 262 L269 274 L277 285 L282 285 L254 252 L249 241 L256 235 L250 239 L246 235 L246 232 L249 229 L262 223 L304 197 L304 195 L300 196 L298 194 L294 181 L295 153 L293 152 L234 184 L224 164 L225 160 L221 157 L219 149Z M250 204 L253 208 L258 221 L254 225 L246 229 L243 225 L239 209 L243 206Z M293 186 L295 188 L298 199 L261 221 L254 208 L260 203Z M237 184 L239 184 L242 187 L249 201 L246 204 L242 197 L244 204 L240 207 L238 205 L238 199 L234 188Z M225 182 L230 190 L235 215 L241 232 L235 236 L232 236 L227 232 L220 211 L206 192Z M291 155 L293 157 L293 183 L290 186 L254 205 L247 195 L242 183 L246 179 L278 162 L284 169 L280 162Z M222 137 L230 155 L230 159 L233 162 L240 176 L270 159 L295 147 L294 140 L294 144 L290 148 L278 154 L273 149 L276 155 L274 157 L240 174 L232 159 L240 153 L260 143 L232 157 L225 144 L225 137Z M410 120 L410 130 L414 131 L414 124Z M65 117 L65 122 L77 146Z M430 111 L436 118 L432 121 L436 120 L439 125 L442 125 L442 121 L440 119 L439 120Z M0 111 L0 118 L3 123 L0 125 L1 128 L3 125 L7 130Z M298 99 L295 98 L252 122 L252 127 L250 129 L255 130 L259 121 L263 117 L293 101 L296 103 L296 126Z M74 96 L73 100 L75 104 L78 106 L77 110 L86 130 L85 123Z M771 75 L785 85 L776 99 L772 103 L760 95 L758 92 L758 94 L801 124 L801 126 L795 132 L792 132 L770 117 L771 119 L785 128 L789 132 L788 134 L791 132 L793 134 L782 146 L782 148 L787 149 L789 151 L793 148 L805 158 L782 174 L767 172 L764 178 L754 188 L757 191 L764 187 L767 190 L771 204 L835 184 L839 189 L839 194 L842 197 L841 200 L846 200 L847 183 L844 179 L845 176 L843 174 L844 173 L842 171 L843 170 L841 164 L838 160 L839 159 L837 157 L838 156 L836 154 L836 150 L833 146 L834 145 L828 139 L829 138 L828 139 L819 129 L819 125 L823 122 L822 121 L827 117 L826 116 L832 110 L834 112 L833 113 L833 110 L836 107 L837 108 L841 103 L842 104 L845 100 L847 100 L847 92 L839 92 L834 97 L833 96 L827 102 L826 101 L816 103 L788 83 L790 77 L797 67 L796 65 L785 82 L775 75Z M806 132 L824 149 L823 150 L828 158 L828 163 L830 165 L829 166 L831 168 L830 169 L832 171 L831 172 L834 176 L833 177 L835 181 L831 184 L774 202 L771 199 L767 184 L775 174 L782 176 L806 160 L807 157 L794 146 L797 140Z M786 85 L814 104 L816 110 L808 123 L803 127 L799 121 L774 103Z M727 70 L715 63 L706 60 L703 61 L702 66 L663 134 L663 137 L679 141 L683 139 L727 74Z M725 72 L725 74 L680 139 L667 137 L665 135 L704 65 L707 62 L716 65Z M698 58 L682 54 L679 51 L674 52 L675 54 L646 105 L643 110 L639 112 L639 116 L629 134 L629 141 L631 139 L654 137 L658 134 L674 103 L699 61Z M695 59 L697 61 L670 107 L657 132 L654 135 L632 138 L630 136 L675 57 L679 54Z M847 27 L832 37 L836 37 L838 39 L837 37 L847 29Z M847 0 L833 10 L830 10 L825 15 L821 12 L813 23 L792 37 L786 38 L790 40 L792 38 L793 39 L822 19 L824 20 L823 19 L826 16 L846 3Z M806 2 L803 4 L798 0 L802 5 L783 19 L785 21 L803 7Z M780 0 L777 0 L769 7 L766 4 L770 0 L766 2 L763 0 L766 10 L757 18 L749 19 L764 19 L761 17 L766 12 L768 12 L774 19 L768 11Z M738 0 L740 19 L742 19 L740 0Z M706 0 L701 8 L698 7 L700 11 L680 46 L702 54 L718 58 L725 62 L731 68 L732 66 L724 59 L708 54 L705 51 L711 41 L720 44 L711 39 L718 28 L716 29 L710 39 L692 33 L690 31 L708 0Z M683 43 L689 34 L703 38 L708 42 L701 52 L686 47Z M693 0 L691 1 L673 33 L668 39 L651 31 L668 40 L663 48 L635 41 L627 37 L634 26 L647 31 L648 30 L649 23 L651 20 L649 18 L642 16 L640 13 L648 0 L654 3 L651 0 L645 0 L628 32 L625 35 L623 33 L629 19 L639 2 L638 0 L624 27 L620 31 L611 28 L607 29 L618 32 L620 34 L600 71 L596 73 L594 70 L602 32 L600 32 L593 71 L590 73 L593 75 L600 74 L605 76 L607 74 L622 45 L626 40 L659 49 L661 52 L634 96 L629 108 L606 124 L583 137 L578 142 L600 130 L630 110 L633 111 L631 106 L662 53 L666 51 L667 45 L689 8 L692 6Z M622 35 L624 39 L606 72 L603 74 L601 71 L617 41Z M640 16 L647 18 L650 21 L648 28 L646 30 L636 27 L634 25 L636 20Z M600 0 L593 13 L596 13 L598 15 L597 16 L600 15 L603 11 L602 8 L600 9 L597 6Z M569 0 L570 21 L561 79 L561 76 L564 73 L584 73 L584 64 L590 32 L592 28 L589 29 L582 71 L580 73 L565 72 L563 70 L563 65 L571 17Z M552 0 L547 34 L545 36 L544 35 L546 39 L544 49 L540 57 L538 67 L535 71 L536 75 L534 82 L534 90 L536 96 L536 116 L531 128 L531 133 L537 138 L551 137 L555 139 L562 139 L569 147 L568 148 L569 147 L571 149 L572 157 L570 159 L553 159 L549 162 L522 162 L518 159 L520 146 L517 146 L501 156 L480 152 L472 160 L458 144 L458 142 L457 144 L471 160 L465 164 L462 159 L464 164 L449 173 L416 141 L415 143 L447 173 L438 180 L403 147 L397 152 L379 161 L369 168 L366 168 L366 171 L400 202 L391 210 L353 175 L353 177 L318 198 L314 198 L317 204 L349 237 L349 240 L354 243 L353 244 L355 244 L438 334 L440 333 L479 343 L524 352 L528 356 L530 354 L625 375 L630 374 L635 377 L639 373 L696 357 L699 361 L699 366 L697 368 L640 385 L636 383 L632 386 L632 388 L635 390 L638 451 L637 452 L639 450 L639 441 L642 438 L656 434 L659 436 L662 448 L663 445 L660 434 L662 432 L678 427 L682 431 L684 441 L687 447 L679 418 L682 415 L707 407 L711 410 L711 424 L708 426 L709 428 L696 451 L694 459 L687 464 L689 466 L686 468 L683 463 L680 463 L678 465 L670 467 L667 464 L665 468 L655 470 L632 470 L585 465 L582 462 L581 458 L576 455 L577 454 L573 456 L572 455 L570 457 L563 457 L565 460 L563 462 L561 460 L544 462 L520 458 L519 459 L523 462 L520 464 L512 458 L503 448 L500 449 L498 447 L496 447 L497 450 L494 453 L484 455 L473 450 L471 447 L469 447 L447 430 L442 425 L445 421 L441 424 L439 422 L443 417 L443 414 L436 421 L429 414 L427 414 L407 400 L404 396 L410 386 L406 386 L388 372 L382 366 L383 364 L380 366 L406 387 L402 395 L399 392 L396 394 L371 374 L372 371 L368 372 L363 367 L362 361 L355 361 L336 347 L327 335 L333 331 L336 331 L359 349 L366 357 L369 358 L361 351 L360 348 L358 348 L336 330 L343 323 L375 349 L373 357 L375 356 L375 351 L377 349 L342 322 L333 331 L328 333 L325 330 L323 319 L318 309 L319 306 L317 307 L310 299 L306 301 L313 309 L311 312 L313 311 L315 313 L311 317 L299 324 L291 332 L287 330 L283 319 L278 311 L283 306 L282 305 L279 306 L276 301 L273 301 L270 312 L274 313 L277 311 L279 313 L288 332 L292 332 L300 324 L315 314 L321 321 L321 327 L324 331 L324 335 L327 337 L327 341 L324 344 L326 345 L329 342 L336 349 L335 350 L337 349 L340 352 L339 353 L341 352 L344 355 L343 356 L345 355 L347 359 L349 358 L352 361 L350 368 L354 362 L356 364 L355 365 L357 364 L360 367 L359 368 L362 368 L364 370 L363 371 L364 370 L369 374 L366 378 L370 374 L373 377 L372 378 L374 377 L377 380 L377 382 L379 381 L381 385 L383 384 L386 387 L385 388 L396 397 L394 399 L395 400 L399 396 L402 399 L396 409 L403 411 L408 419 L404 411 L399 408 L404 400 L407 403 L406 404 L407 403 L410 407 L412 405 L414 407 L413 409 L416 408 L418 410 L417 412 L419 410 L421 412 L421 415 L423 413 L425 415 L423 421 L427 419 L430 422 L429 421 L431 419 L434 423 L439 425 L452 435 L454 439 L457 439 L470 451 L471 450 L475 455 L474 456 L476 454 L485 456 L487 458 L485 460 L489 463 L487 466 L490 465 L492 467 L490 469 L491 478 L496 485 L495 487 L500 491 L502 498 L502 514 L500 516 L495 515 L493 513 L488 513 L486 511 L485 512 L475 506 L474 507 L469 502 L468 503 L449 486 L450 485 L443 478 L444 477 L436 477 L434 475 L432 477 L437 482 L436 483 L439 488 L444 492 L443 493 L452 502 L453 501 L459 508 L456 542 L454 544 L411 540 L409 538 L411 482 L415 478 L419 477 L411 480 L409 534 L406 540 L408 543 L407 588 L409 618 L411 618 L411 614 L413 612 L446 614 L448 616 L446 633 L444 635 L426 633 L426 635 L444 636 L446 638 L444 656 L441 659 L425 658 L426 660 L444 661 L448 658 L481 649 L486 646 L489 651 L490 647 L487 643 L485 643 L486 645 L482 648 L447 658 L445 656 L447 641 L450 638 L463 638 L545 610 L553 609 L571 601 L622 584 L655 568 L658 570 L660 577 L657 568 L671 561 L666 560 L655 567 L651 563 L553 554 L551 552 L552 533 L554 531 L558 531 L560 533 L579 533 L581 535 L589 534 L591 536 L599 535 L601 537 L611 536 L613 538 L622 537 L624 539 L633 538 L635 540 L640 540 L645 537 L655 535 L653 525 L654 523 L652 521 L658 517 L662 517 L662 477 L664 475 L667 475 L669 477 L680 517 L682 517 L670 475 L672 473 L690 468 L693 473 L693 477 L703 511 L701 514 L687 517 L692 521 L690 529 L690 534 L692 536 L697 536 L704 539 L710 537 L712 538 L721 532 L722 533 L724 531 L725 532 L727 530 L728 531 L730 529 L731 530 L746 525 L756 520 L758 521 L760 519 L761 520 L763 518 L764 519 L768 517 L774 518 L774 515 L776 513 L777 514 L781 511 L782 512 L784 510 L785 511 L787 509 L788 510 L790 508 L791 509 L793 507 L794 508 L803 505 L807 502 L808 503 L810 501 L813 501 L816 504 L815 506 L817 509 L809 515 L806 511 L806 514 L809 517 L814 513 L818 515 L821 522 L821 528 L826 532 L825 533 L827 536 L825 538 L827 540 L826 542 L828 544 L827 545 L829 547 L828 549 L830 553 L793 571 L789 565 L783 548 L806 537 L800 536 L796 540 L792 537 L793 540 L783 546 L780 544 L779 538 L777 537 L779 545 L777 549 L724 574 L722 574 L719 571 L718 566 L720 574 L717 577 L639 614 L599 630 L507 657 L496 662 L601 631 L641 615 L668 601 L671 604 L680 622 L678 625 L571 664 L550 668 L505 680 L500 680 L497 677 L498 675 L496 674 L495 677 L500 680 L497 683 L493 682 L490 684 L482 685 L499 685 L505 681 L571 665 L574 668 L582 685 L581 680 L574 666 L576 663 L670 630 L680 625 L683 628 L690 645 L698 659 L700 667 L701 663 L695 651 L698 648 L741 627 L743 629 L742 631 L746 634 L751 647 L743 654 L742 653 L730 659 L728 662 L727 661 L719 665 L720 667 L718 669 L718 672 L721 674 L726 671 L734 670 L736 673 L739 673 L742 671 L742 664 L745 661 L755 658 L764 673 L751 681 L746 682 L765 675 L771 685 L776 685 L770 673 L773 670 L823 646 L826 649 L831 660 L828 663 L782 685 L788 685 L847 655 L847 653 L834 660 L831 657 L826 646 L846 636 L847 633 L813 649 L810 646 L805 632 L812 628 L814 625 L816 626 L818 623 L819 624 L840 613 L847 611 L847 579 L844 574 L834 537 L836 528 L834 525 L830 523 L828 519 L824 501 L828 498 L847 493 L847 482 L824 490 L821 488 L822 489 L820 491 L815 490 L813 492 L809 492 L773 505 L767 504 L760 510 L759 509 L753 513 L752 512 L741 517 L739 516 L727 520 L725 522 L721 522 L719 524 L717 523 L713 525 L710 522 L707 525 L705 521 L700 521 L701 522 L696 527 L694 527 L692 523 L693 520 L698 516 L702 516 L704 519 L706 517 L710 517 L711 503 L708 487 L706 490 L704 488 L702 480 L703 476 L700 473 L700 468 L704 465 L752 455 L754 457 L760 486 L765 498 L770 494 L801 485 L819 478 L820 475 L811 444 L807 440 L813 436 L847 426 L847 421 L843 423 L840 421 L827 380 L829 378 L847 373 L847 371 L829 377 L826 375 L814 337 L816 334 L834 329 L834 327 L815 333 L812 330 L811 334 L813 337 L839 423 L835 426 L808 434 L805 430 L792 387 L789 390 L749 403 L746 400 L745 396 L747 394 L784 381 L790 382 L785 362 L777 341 L775 345 L765 347 L706 366 L704 364 L705 361 L702 356 L705 353 L775 333 L769 311 L766 306 L766 298 L764 300 L765 305 L761 308 L696 328 L693 325 L688 302 L692 299 L723 290 L722 289 L691 298 L687 292 L687 288 L690 285 L681 284 L677 285 L673 289 L637 300 L633 298 L633 295 L630 292 L631 299 L628 302 L624 299 L624 289 L622 289 L623 299 L620 301 L545 284 L543 282 L548 261 L551 259 L549 255 L551 248 L553 246 L617 260 L621 263 L621 269 L623 267 L624 260 L554 245 L552 242 L548 244 L504 234 L499 230 L500 232 L497 234 L544 244 L550 247 L548 249 L549 252 L545 257 L543 256 L543 258 L545 258 L547 262 L545 264 L546 267 L544 269 L545 272 L543 274 L545 276 L542 278 L543 281 L540 283 L477 269 L475 267 L493 234 L492 233 L475 264 L472 267 L435 232 L432 231 L441 241 L472 269 L472 272 L476 270 L540 284 L542 286 L542 289 L544 285 L621 303 L630 303 L632 305 L637 301 L678 289 L680 286 L682 288 L681 290 L683 294 L681 296 L683 299 L680 302 L638 315 L633 313 L630 316 L625 317 L543 299 L540 296 L541 294 L539 293 L540 296 L538 298 L470 282 L468 280 L469 278 L464 279 L417 234 L418 231 L416 234 L413 230 L412 232 L464 281 L462 287 L450 307 L378 234 L376 234 L450 310 L442 325 L437 330 L348 234 L350 229 L348 227 L349 226 L341 226 L317 201 L320 198 L334 191 L351 209 L356 211 L335 190 L355 179 L389 210 L389 213 L391 215 L390 216 L394 215 L400 220 L399 222 L400 218 L395 213 L403 206 L407 209 L406 211 L408 214 L410 210 L414 213 L407 206 L408 204 L405 204 L403 202 L405 200 L403 198 L400 200 L369 171 L379 163 L403 150 L431 176 L430 177 L432 179 L433 178 L435 180 L435 184 L437 182 L452 195 L466 209 L465 211 L467 209 L470 210 L440 182 L440 180 L443 177 L449 175 L489 212 L490 211 L451 174 L453 171 L463 166 L466 167 L466 165 L473 161 L479 154 L486 154 L499 158 L503 155 L509 154 L511 158 L507 160 L528 164 L548 164 L555 161 L566 160 L568 163 L566 165 L567 169 L565 171 L562 170 L564 173 L562 177 L563 180 L561 182 L562 185 L560 187 L557 187 L561 192 L559 194 L559 198 L561 197 L561 191 L565 189 L562 186 L564 176 L567 173 L569 174 L570 172 L567 170 L568 167 L574 164 L572 162 L574 160 L582 164 L603 167 L666 166 L702 170 L727 184 L733 194 L730 197 L722 200 L689 197 L688 198 L734 200 L741 197 L740 192 L735 193 L727 182 L701 168 L659 164 L626 166 L624 164 L625 159 L623 160 L623 164 L621 166 L608 166 L584 163 L574 158 L572 149 L574 146 L571 146 L558 131 L539 135 L532 130 L532 126 L539 116 L538 110 L540 100 L536 93 L536 78 L541 59 L546 47 L551 15 L553 13 L556 14 L552 11 L554 1Z M763 649 L760 652 L758 651 L760 654 L758 657 L755 654 L747 658 L745 656 L753 650 L755 651 L752 648 L754 645 L758 648 L761 647Z M802 633 L810 649 L807 652 L770 670 L765 662 L766 661 L763 654 L771 647 L772 648Z M731 601 L741 620 L741 624 L738 627 L695 648 L692 645 L683 625 L686 622Z M799 598 L801 600 L808 619 L789 629 L787 632 L783 632 L775 637 L772 637 L770 640 L769 639 L760 644 L756 644 L749 632 L750 628 L747 625Z M448 634 L449 616 L451 614 L486 617 L452 614 L450 612 L451 598 L454 594 L542 602 L544 604 L544 608 L542 610 L461 637 L453 637Z M409 591 L411 589 L448 592 L450 594 L448 612 L446 614 L413 612 L410 609Z M836 580 L839 583 L839 588 L842 593 L841 595 L844 600 L840 604 L839 603 L811 618 L806 610 L802 597Z M545 606 L547 599 L548 580 L550 578 L606 583 L608 585 L604 589 L561 603 L554 607 L547 608Z M719 577 L721 579 L719 581 L724 584 L729 594 L727 598 L729 600 L726 603 L683 623 L671 601Z M454 572 L456 570 L463 570 L515 576 L543 577 L547 580 L545 599 L543 601 L499 596 L456 593 L453 590Z M408 567 L410 565 L451 569 L453 571 L451 589 L449 591 L412 588 L409 585Z M832 558 L832 563 L834 565 L833 566 L836 571 L835 573 L837 575 L834 579 L800 595 L747 623 L741 620 L733 603 L735 599 L792 573 L795 570 L829 555Z M549 575 L550 557 L552 555 L649 564 L652 567 L638 575 L613 586 L611 586 L608 582 L605 581 L551 577Z M782 551 L790 571 L788 574 L739 597 L735 595 L732 597 L729 594 L721 577 L723 575 L780 549Z M409 543 L411 541 L453 545 L455 547 L453 566 L451 568 L410 564 L408 562Z M459 511 L461 509 L472 516 L473 515 L482 521 L483 520 L485 522 L489 522 L491 524 L493 523 L508 527 L525 527 L527 529 L535 528 L537 530 L542 529 L544 531 L548 530 L551 533 L548 573 L545 576 L458 569 L455 566 L456 547 L458 545 L481 549 L491 549 L462 546 L456 543Z M640 475 L658 475 L660 477 L660 515 L658 517 L637 515 L635 513 L638 477Z M507 494 L511 492 L510 490 L520 482 L523 476 L531 473 L533 474 L552 470 L554 472 L552 494 L550 496 L548 494 L548 496 L549 495 L551 497 L551 508 L563 510 L566 509 L554 507 L552 505 L553 491 L556 488 L632 494 L635 497 L634 511 L631 514 L596 511 L589 512 L645 517 L650 520 L649 524 L653 531 L651 533 L649 531 L641 531 L639 533 L634 533 L632 531 L623 532 L621 530 L612 531 L610 529 L600 530 L598 528 L590 529 L588 527 L580 528 L578 526 L557 526 L555 524 L550 525 L548 523 L537 523 L535 521 L525 522 L523 520 L518 520 L516 518 L508 518 L506 516 L506 505 L508 503Z M677 469 L675 471 L665 473 L663 471 L665 469 L674 467Z M546 467 L549 464 L556 464 L559 467 L562 463 L565 463 L568 467 L582 466 L589 468 L591 467 L593 469 L610 469 L612 471 L614 469 L618 471 L620 470 L622 472 L624 470 L629 472 L632 471 L637 474 L636 491 L634 493 L556 486 L554 484 L556 472 L553 469 L548 469Z M503 463 L505 465 L505 468 L511 470 L511 468 L508 466 L511 463 L516 468 L516 472 L519 476 L517 479 L516 478 L513 482 L514 484 L510 488 L504 487 L502 485 L502 481 L499 482 L495 478 L495 473 L499 471 L496 469Z M517 466 L519 464 L525 463 L524 462 L527 460 L533 461 L535 463 L531 465 L543 464 L545 466 L544 467 L545 466 L547 468 L545 470 L544 469 L541 471 L539 469 L537 471 L523 474 L520 471 L521 469Z M724 458 L718 461 L714 459 L720 456Z M500 452 L503 456 L502 461 L497 468 L494 468 L490 465 L490 461Z M792 447 L794 449 L797 463 L794 466 L780 469 L777 465 L774 453 L776 451Z M773 446 L768 449 L727 459 L723 457 L725 455 L770 444Z M807 443 L810 447 L818 476 L814 479 L766 494 L762 487 L755 455 L757 453 L771 449 L773 451 L778 468 L774 471 L774 475 L776 478 L774 473 L777 470 L798 465 L794 448 L798 445Z M703 443 L706 446 L702 450 L703 452 L699 457 L697 454 L700 451 L699 449Z M715 419 L717 421 L717 426 L713 433 L709 436 L707 434 L713 425 L713 421Z M678 419 L679 424 L675 427 L643 437 L640 437 L638 435 L638 431 L641 428 L676 417Z M702 457 L718 427 L717 422 L719 420 L722 420 L718 418 L715 406 L719 403 L741 396 L744 398 L747 404 L753 403 L755 405 L761 428 L798 417 L801 420 L805 433 L800 436 L794 436 L757 446 L754 443 L751 436 L750 420 L751 438 L755 445 L753 447 L748 445 L746 449 L744 448 L742 450 L708 458 L707 457 L704 459Z M790 391 L793 394 L799 414 L797 416 L763 426 L760 422 L756 403 L758 401Z M708 391 L710 403 L707 406 L641 427 L638 425 L637 409 L639 407 L690 392 L702 387Z M703 371 L706 382 L703 386 L639 406 L637 404 L636 389 L638 387 L700 368Z M784 365 L787 374 L787 377 L784 380 L754 389 L750 392 L716 403 L709 396 L710 394 L707 388 L709 386 L712 387 L715 383 L779 363 L782 363Z M629 348 L634 351 L634 371 L630 374 L627 371 L626 351Z M779 349 L782 358 L779 362 L710 383 L708 385 L706 383 L704 375 L704 368 L706 366 L776 345Z M676 340 L681 357 L679 360 L639 372 L636 370 L635 350 L637 348 L673 337Z M690 331 L695 336 L699 352 L695 356 L684 359 L680 351 L677 337 L682 334 L685 334 L687 336 L690 335 L688 333Z M532 333 L537 329 L623 348 L625 350 L626 371 L624 373 L533 353 L529 350 L531 347 L530 344 L532 342 L531 339 L533 337Z M628 317 L632 320 L633 327 L633 346 L631 348 L629 348 L626 345 L625 320Z M439 330 L449 312 L453 310 L528 327 L531 330 L528 348 L525 351 L447 334Z M767 310 L773 330 L771 333 L703 354 L700 351 L695 333 L697 329 L765 308Z M687 304 L692 319 L693 328 L691 330 L686 329 L683 333 L637 347 L635 345 L634 319 L636 317 L683 302Z M538 302 L540 300 L544 300 L620 317 L624 320 L625 345 L623 347 L538 328 L534 325 L536 322 L535 318 L537 316 L537 309 L539 307Z M685 286 L687 288 L688 296 L686 298 L683 293 L683 288Z M452 307 L462 289 L467 283 L535 298 L539 301 L537 303 L533 324 L531 326 L454 309Z M504 0 L502 1 L496 13 L488 21 L485 18 L490 0 L488 0 L487 8 L483 17 L484 21 L487 24 L484 27 L464 33 L462 30 L467 0 L453 7 L449 5 L450 0 L448 0 L444 37 L442 39 L439 38 L439 40 L442 40 L444 43 L438 91 L435 95 L452 114 L456 115 L451 113 L438 97 L438 88 L443 48 L446 35 L448 10 L462 3 L464 5 L460 39 L452 78 L452 88 L454 95 L458 101 L464 103 L466 101 L468 94 L469 72 L477 47 L488 24 L499 12 L504 3Z M481 28 L483 31 L475 48 L467 74 L466 96 L461 101 L457 97 L454 90 L454 74 L460 48 L461 37 L464 33Z M435 0 L432 0 L433 7 L430 34 L427 37 L415 36 L420 38 L427 38 L429 40 L423 94 L421 96 L415 96 L411 93 L412 85 L406 79 L401 80 L398 85 L398 92 L396 94 L361 92 L359 90 L362 36 L364 34 L400 36 L400 34 L364 32 L362 30 L362 0 L360 30 L358 32 L360 35 L357 90 L353 92 L357 95 L356 114 L349 125 L343 119 L345 95 L348 93 L348 91 L345 89 L347 35 L349 33 L352 33 L352 31 L348 29 L350 0 L348 0 L347 25 L344 31 L317 30 L314 27 L316 0 L314 0 L313 27 L310 29 L312 32 L312 42 L310 60 L309 87 L307 89 L309 92 L307 122 L309 121 L310 115 L310 93 L312 91 L341 92 L343 94 L341 132 L344 126 L348 129 L341 143 L342 156 L339 159 L310 175 L307 173 L308 140 L307 141 L305 181 L310 190 L308 193 L313 193 L345 173 L351 172 L351 168 L350 169 L348 167 L344 158 L342 143 L346 133 L350 128 L358 135 L350 126 L355 120 L357 122 L358 95 L360 93 L395 95 L397 97 L396 122 L398 126 L398 129 L393 133 L394 142 L390 146 L363 162 L356 151 L356 146 L354 142 L357 137 L354 140 L354 149 L357 158 L361 162 L360 164 L364 164 L371 158 L395 144 L398 144 L394 139 L393 135 L403 128 L404 129 L404 126 L398 120 L399 98 L402 96 L402 94 L399 92 L399 86 L404 80 L406 80 L410 85 L410 93 L408 95 L410 98 L409 117 L411 118 L411 98 L413 96 L421 96 L424 99 L428 109 L424 100 L426 96 L423 93 L430 41 L433 39 L431 36Z M342 159 L348 169 L345 172 L314 190 L310 187 L307 181 L309 177Z M315 31 L344 32 L346 34 L344 87 L341 91 L313 89 L311 87 L313 33Z M164 1 L173 22 L176 23 L223 2 L229 2 L231 0 L225 0 L219 4 L175 23 L165 2 L168 0Z M149 0 L154 11 L157 13 L156 16 L160 24 L157 27 L160 27 L162 30 L163 29 L165 31 L164 34 L167 40 L162 47 L166 43 L168 45 L171 56 L185 86 L183 88 L187 91 L177 97 L165 101 L165 103 L168 102 L170 104 L166 107 L169 107 L182 101 L186 102 L189 99 L199 117 L198 121 L202 124 L200 128 L189 132 L186 129 L190 139 L189 135 L192 132 L201 128 L205 130 L207 136 L209 132 L211 134 L216 129 L220 129 L217 124 L214 126 L212 124 L214 122 L213 121 L211 122 L205 119 L206 116 L205 117 L202 114 L195 98 L199 94 L202 93 L204 95 L213 117 L213 114 L204 95 L215 88 L218 91 L232 121 L234 121 L218 89 L221 85 L228 81 L246 114 L243 118 L237 121 L238 122 L244 117 L247 119 L251 115 L294 92 L296 94 L301 90 L301 88 L298 86 L300 39 L301 32 L303 30 L301 27 L302 0 L301 5 L299 7 L289 12 L285 10 L282 1 L279 0 L286 15 L298 9 L300 11 L299 35 L257 58 L252 53 L234 9 L237 5 L250 0 L243 0 L237 4 L232 5 L229 8 L182 27 L223 10 L231 8 L234 12 L242 33 L239 36 L189 60 L200 56 L241 35 L244 37 L253 57 L253 59 L250 62 L204 86 L196 92 L194 92 L191 89 L191 84 L187 79 L177 53 L166 30 L165 23 L162 20 L154 1Z M262 83 L265 86 L271 102 L249 115 L246 112 L239 97 L242 94Z M256 67 L258 69 L262 81 L238 95 L230 81 L246 71Z M296 65 L298 67 L296 89 L274 101 L271 98 L265 83 L268 80Z M255 64 L250 68 L206 91 L204 89 L252 62Z M296 45 L298 47 L298 61 L294 65 L265 80 L258 66 L261 63Z M298 41 L259 63 L256 61 L295 39Z M98 0 L100 3 L99 5 L101 7 L100 9 L102 11 L102 16 L105 20 L105 27 L107 29 L106 32 L108 34 L107 37 L109 39 L108 42 L111 48 L103 53 L87 58 L85 56 L82 36 L79 31 L75 31 L70 27 L67 27 L55 33 L51 31 L53 35 L66 29 L70 29 L80 35 L84 59 L82 61 L63 69 L60 66 L56 55 L55 60 L58 63 L58 66 L56 68 L53 65 L54 70 L58 75 L62 75 L64 77 L70 92 L73 94 L64 74 L66 72 L85 65 L95 85 L87 90 L87 93 L90 96 L95 94 L98 94 L100 96 L109 119 L111 121 L112 120 L88 65 L94 61 L111 55 L115 59 L114 60 L116 62 L115 63 L117 65 L117 69 L120 71 L119 72 L121 74 L121 78 L128 92 L136 101 L135 102 L144 111 L139 114 L140 115 L137 118 L135 116 L136 115 L130 118 L129 122 L133 122 L137 119 L138 120 L148 115 L158 130 L157 131 L160 136 L159 139 L161 141 L160 145 L162 149 L160 151 L161 155 L159 157 L134 168 L131 165 L119 138 L120 136 L117 137 L131 169 L125 173 L109 179 L105 173 L94 147 L93 149 L106 178 L106 182 L114 195 L114 199 L123 197 L163 177 L168 181 L169 186 L157 193 L144 198 L85 227 L81 223 L79 218 L101 207 L102 203 L97 192 L96 185 L91 178 L81 153 L79 152 L80 157 L93 185 L90 188 L71 196 L67 191 L65 186 L66 183 L63 181 L57 164 L53 162 L53 166 L51 168 L64 199 L44 209 L42 209 L38 203 L30 182 L27 178 L28 167 L24 164 L28 172 L27 181 L40 209 L38 213 L41 212 L43 214 L48 228 L51 229 L48 226 L42 212 L64 201 L66 203 L72 216 L72 221 L75 223 L77 228 L76 230 L86 250 L82 254 L85 252 L88 255 L103 290 L100 293 L69 307 L62 292 L72 287 L71 286 L62 290 L60 288 L57 278 L73 270 L57 277 L53 271 L48 257 L44 253 L48 258 L51 266 L47 269 L19 280 L23 287 L25 295 L12 303 L11 309 L14 315 L15 314 L12 310 L12 304 L15 301 L24 297 L27 299 L29 304 L35 307 L33 310 L29 309 L32 311 L36 310 L35 306 L28 301 L28 294 L27 295 L25 293 L26 291 L21 281 L25 278 L50 268 L54 273 L71 315 L73 316 L70 310 L73 307 L103 293 L108 301 L110 309 L98 315 L103 315 L111 312 L113 314 L112 317 L116 322 L113 325 L112 331 L106 338 L86 346 L83 343 L81 337 L78 335 L83 346 L81 349 L58 359 L54 359 L48 363 L47 362 L41 366 L40 365 L34 369 L33 368 L25 373 L24 372 L16 377 L15 376 L11 378 L13 380 L13 384 L22 386 L38 385 L47 375 L52 372 L53 373 L58 370 L60 372 L65 366 L85 358 L88 361 L92 378 L94 378 L91 364 L88 358 L96 353 L124 342 L127 346 L127 350 L129 352 L128 353 L132 359 L131 360 L135 366 L135 370 L117 379 L122 377 L124 378 L136 372 L139 376 L140 381 L144 384 L148 381 L148 377 L144 370 L147 367 L191 347 L195 349 L198 355 L205 362 L200 372 L195 377 L190 379 L198 377 L207 363 L219 366 L235 362 L241 371 L237 362 L252 354 L257 357 L256 358 L262 363 L261 364 L268 371 L265 374 L215 397 L205 401 L202 398 L203 400 L200 403 L182 411 L252 381 L271 371 L288 381 L294 382 L297 385 L289 390 L177 438 L174 438 L171 435 L156 396 L153 394 L150 397 L148 397 L148 399 L139 407 L136 414 L140 407 L148 400 L154 408 L153 409 L157 415 L156 416 L159 419 L168 440 L154 450 L139 457 L155 450 L167 442 L172 449 L179 467 L174 471 L128 491 L178 469 L182 472 L189 491 L177 497 L171 487 L168 487 L93 520 L92 525 L98 536 L96 539 L84 540 L60 548 L54 543 L46 541 L39 546 L37 550 L38 557 L34 561 L0 580 L0 582 L1 581 L4 584 L9 596 L7 603 L0 609 L0 611 L4 609 L14 610 L17 613 L22 624 L19 628 L0 636 L0 638 L23 628 L25 630 L31 646 L29 650 L0 662 L0 664 L31 650 L36 658 L35 667 L32 671 L0 685 L7 685 L32 672 L36 672 L43 676 L47 684 L50 685 L45 675 L47 668 L51 664 L93 646 L97 649 L103 664 L105 664 L97 646 L102 642 L129 631 L139 635 L142 638 L146 650 L141 654 L140 653 L136 656 L135 655 L127 660 L120 660 L118 664 L117 663 L106 668 L103 671 L103 673 L108 675 L111 671 L116 668 L124 668 L127 664 L136 659 L137 660 L143 656 L144 657 L148 655 L152 661 L162 685 L164 685 L151 655 L183 639 L189 639 L191 636 L198 633 L200 630 L202 631 L219 614 L220 615 L223 612 L236 606 L239 609 L247 625 L246 626 L250 632 L248 634 L237 637 L193 656 L201 674 L199 676 L174 685 L182 685 L186 682 L199 677 L202 679 L204 685 L206 685 L203 678 L205 675 L259 656 L262 658 L261 659 L268 672 L266 674 L234 685 L243 685 L247 682 L266 675 L271 679 L270 680 L273 685 L280 685 L281 683 L276 673 L279 669 L336 649 L339 651 L349 673 L347 675 L314 685 L324 685 L326 683 L341 678 L344 681 L345 685 L347 685 L345 681 L345 678 L347 676 L355 674 L360 675 L363 672 L389 664 L392 666 L394 670 L394 683 L392 685 L400 685 L400 661 L398 659 L396 651 L398 641 L393 635 L395 630 L394 623 L397 617 L394 564 L395 543 L398 541 L397 534 L395 532 L395 529 L397 527 L397 496 L399 494 L399 477 L403 465 L401 454 L407 446 L413 451 L412 452 L413 451 L416 454 L417 457 L415 460 L419 464 L428 459 L429 453 L420 444 L419 445 L412 439 L412 444 L410 446 L406 447 L392 445 L396 445 L398 447 L394 453 L393 452 L394 454 L391 458 L392 465 L394 467 L392 469 L393 489 L389 493 L385 493 L362 487 L358 488 L350 526 L347 532 L345 532 L341 528 L326 523 L324 524 L303 569 L291 582 L289 582 L291 584 L290 586 L304 568 L313 569 L315 571 L310 590 L307 593 L297 586 L299 589 L308 595 L304 610 L302 612 L300 609 L298 611 L293 608 L294 607 L292 609 L290 607 L291 606 L288 608 L280 604 L279 605 L259 598 L249 597 L247 595 L249 593 L255 593 L258 591 L258 588 L256 587 L258 590 L254 593 L244 594 L241 591 L230 565 L231 563 L227 560 L210 521 L213 518 L266 495 L270 496 L273 492 L291 484 L289 481 L295 477 L286 477 L287 478 L283 481 L228 505 L224 502 L219 492 L225 505 L208 514 L202 504 L196 489 L201 485 L229 474 L275 453 L281 466 L281 461 L278 455 L280 451 L316 435 L319 437 L321 444 L318 447 L310 450 L318 450 L317 449 L321 446 L324 450 L324 455 L326 455 L324 447 L327 445 L325 444 L323 446 L321 444 L321 440 L324 437 L324 421 L324 429 L320 432 L316 427 L311 413 L350 395 L356 395 L358 397 L361 408 L364 410 L361 412 L364 412 L363 411 L365 409 L369 409 L371 411 L372 404 L370 402 L369 403 L365 398 L364 399 L361 395 L360 396 L352 388 L351 389 L343 381 L334 376 L330 376 L328 374 L323 375 L321 373 L297 374 L295 372 L292 373 L287 369 L286 370 L283 366 L284 364 L281 367 L279 364 L278 365 L276 363 L278 359 L277 358 L278 359 L276 361 L273 361 L266 354 L267 353 L263 350 L263 347 L257 338 L253 335 L254 334 L252 331 L262 323 L264 325 L265 324 L267 327 L267 324 L266 325 L263 322 L267 318 L268 319 L269 315 L266 313 L254 323 L247 325 L233 309 L233 303 L228 301 L226 299 L226 296 L221 295 L215 289 L213 290 L211 288 L213 281 L209 273 L209 258 L211 256 L210 250 L212 248 L212 240 L210 238 L211 234 L209 232 L210 229 L208 227 L209 226 L207 224 L207 220 L205 216 L202 214 L202 211 L197 207 L198 206 L193 201 L194 199 L191 199 L189 197 L188 198 L183 193 L184 192 L179 188 L180 187 L176 184 L171 175 L171 171 L169 169 L170 167 L168 165 L169 162 L167 160 L167 150 L169 148 L167 146 L168 141 L166 139 L166 131 L164 129 L164 125 L160 121 L160 117 L157 115 L157 113 L161 110 L161 107 L159 104 L152 106 L149 104 L148 105 L142 99 L143 98 L128 77 L125 69 L126 68 L123 64 L124 63 L122 57 L117 48 L117 43 L115 41 L116 38 L113 32 L114 28 L112 26 L113 23 L111 21 L112 17 L110 15 L111 11 L109 9 L110 7 L107 2 L108 0Z M347 666 L349 664 L357 671 L353 673Z M39 662 L43 663 L46 666 L46 670 L43 675 L35 669 L36 665Z M260 653 L251 658 L227 665 L204 674 L200 671 L194 657 L206 650 L249 634 L252 637Z M331 631 L337 645 L335 649 L277 670 L271 663 L272 662 L268 654 L270 651 L327 629Z M257 629 L259 627 L263 627 L291 635 L294 638 L294 640 L290 643 L268 651 L264 646 L265 645 L262 643 L262 639Z M94 642 L92 645 L49 664 L39 660 L34 650 L40 646 L84 627 L88 629Z M136 619 L144 624 L143 630 L140 634 L132 629 L132 626Z M387 616 L389 618 L388 621 L391 639 L384 645 L381 652 L381 659 L377 662 L375 659 L372 663 L362 667 L353 665 L349 661 L343 644 L335 628 L338 625 L359 618 L361 620 L364 631 L365 625 L362 620 L364 617Z M334 613 L336 615 L337 623 L331 627 L328 624 L328 622Z M79 607 L85 622 L83 626 L34 647 L32 645 L25 628 L28 625 L75 604Z M20 602 L13 607 L10 607 L8 605 L17 600Z M335 598 L337 600 L337 608 L335 610 L333 608 L333 600Z M245 601 L247 599 L253 598 L292 611 L309 615 L322 620 L328 627 L325 630 L296 640 L290 634 L261 626 L257 627 L253 623 L254 622 L246 607 L247 604Z M119 585 L122 589 L134 617 L131 626 L128 630 L97 643 L93 638 L79 604 L84 600Z M336 583 L338 585 L338 593 L336 595 L334 593 L334 585Z M182 585 L184 592 L179 597 L177 601 L177 607 L174 610 L148 622 L141 620 L134 614 L130 605 L132 603 L178 583Z M227 579 L232 589 L231 590 L233 596 L217 604 L207 614 L208 615 L199 623 L200 624 L197 628 L194 626 L193 620 L196 616 L192 621 L195 628 L189 633 L185 631 L181 639 L179 637 L180 636 L176 638 L177 639 L174 642 L172 640 L173 639 L165 643 L166 644 L164 646 L162 644 L158 646 L159 647 L157 649 L152 645 L153 650 L151 652 L149 650 L150 649 L149 650 L147 648 L143 638 L143 633 L148 623 L177 610 L184 615 L192 616 L185 615 L179 610 L179 600 L186 593 L210 583 L214 580 L224 576Z M362 578 L364 580 L365 614 L363 616 L339 623 L337 621 L339 577 L342 575Z M319 571 L330 573 L334 576 L331 616 L329 618 L321 613 L311 611 L306 608 L316 574Z M113 570 L118 580 L118 582 L115 585 L26 625 L23 623 L17 610 L26 599 L104 564 L106 564Z M306 565 L308 563 L327 567 L329 569 L325 571 L308 567Z M173 565 L179 578 L177 582 L131 602 L127 599 L122 585 L125 582 L171 563Z M192 555 L195 560 L206 569 L211 579 L208 582 L187 591 L183 585 L174 563 L179 559Z M342 547 L344 549 L340 570 L338 572 L336 570 L340 549Z M57 547 L55 550 L41 557 L38 555 L39 547 L46 542 L51 542Z M105 551 L106 561 L104 563 L23 599 L18 599 L12 596 L9 593 L4 581 L32 563 L60 549 L74 544 L98 540Z M371 536 L373 534 L378 534 L384 537 L382 539 L373 538Z M350 533 L365 536 L370 539 L365 573 L362 577 L342 575 L340 573 L347 537Z M346 531 L348 534 L346 543 L344 545 L342 543 L343 535Z M349 531 L351 529 L368 532 L371 535 L369 537 L351 533Z M190 532 L192 538 L192 548 L189 554 L172 560 L121 582 L119 580 L114 569 L114 561 L116 559 L181 530 L187 529Z M326 525 L339 529 L342 532 L336 563 L333 568 L310 563 L308 561 L319 538 L322 535 L329 538 L322 533Z M202 523 L206 528 L224 569 L223 570 L225 572 L225 574 L222 577 L214 580 L211 577 L206 566 L196 558 L193 552 L193 535 L190 529 L193 526Z M123 509 L130 523 L120 529 L101 537 L94 525 L94 522 L100 518Z M186 523 L184 527 L115 558 L113 558 L106 551 L101 540 L104 537 L175 507 L179 510Z M188 494 L191 496 L200 516 L200 518 L197 521 L190 524 L187 522 L177 503 L177 500 L179 498Z M172 491 L176 503 L174 506 L133 523 L131 521 L126 510 L128 506 L167 489 L170 489Z M360 488 L387 493 L392 496 L390 498 L390 546 L388 548 L388 589 L390 591 L389 609 L391 612 L388 615 L367 616 L365 614 L364 580 L366 578 L377 577 L367 577 L365 575 L370 540 L372 538 L382 540 L386 538 L383 535 L353 529 L350 526 L357 491Z M288 483 L280 488 L211 518 L208 516 L212 513 L285 481Z M268 435 L275 451 L273 453 L195 486 L191 482 L186 470 L188 466 L263 433 L266 433Z M308 414 L317 432 L307 438 L277 450 L268 432 L270 430Z M299 390 L308 411 L306 413 L190 464 L185 465 L183 463 L174 442 L176 439 L184 437 L297 388Z M298 383 L300 381 L317 381 L319 383 L325 382 L327 384 L328 383 L332 386 L335 386 L345 395 L311 411 L306 404Z M251 352 L236 360 L223 364 L216 364 L205 359 L198 352 L195 346 L214 336 L223 336 L227 339 L230 339 L238 334 L249 345 L248 346Z M141 275 L146 283 L149 292 L146 295 L118 306 L110 290 L126 281Z M198 273 L202 277 L201 280 L204 284 L205 290 L197 296 L161 314 L159 319 L161 321 L157 324 L160 326 L206 303 L207 304 L212 299 L216 303 L215 306 L224 313 L223 314 L232 323 L231 324 L237 330 L237 332 L230 336 L220 334 L212 335 L195 344 L144 366 L140 361 L141 360 L137 354 L138 353 L135 349 L135 346 L132 343 L132 340 L139 335 L138 328 L127 328 L123 326 L119 322 L122 315 L118 309 L122 306 L148 295 L157 293Z M131 255 L136 261 L141 272 L118 284 L109 287 L105 280 L103 270 L106 267Z M205 248 L203 250 L204 252 L201 256 L201 262 L199 264 L199 270 L197 272 L182 278 L177 282 L155 292 L153 292 L150 289 L144 276 L147 272 L203 246Z M99 243 L101 246 L96 251 L93 248 L93 246 L96 243Z M162 241 L171 258 L144 272 L141 269 L134 255 L137 252Z M123 235 L128 243 L131 252 L128 255 L103 267 L100 264 L96 253 L102 248 L105 243Z M198 223 L203 231 L202 233 L204 235 L203 238 L205 242 L202 245 L174 258 L171 255 L165 240Z M152 221 L155 224 L162 238 L134 252 L126 237 L126 234Z M113 215 L116 218 L122 232 L119 235 L102 243 L99 241 L93 243 L87 237 L87 233 L85 230Z M198 218 L198 220 L195 223 L164 238 L155 221 L157 218 L184 205Z M183 203 L180 206 L125 232 L116 215 L119 212 L170 188 L174 191 L173 192Z M93 188 L96 192 L100 204 L97 207 L79 215 L76 212 L71 199Z M162 163 L161 166 L164 172 L162 176 L119 197 L115 195 L109 182 L111 180 L158 159Z M95 87 L97 91 L94 94 L90 95 L88 91 L91 88Z M7 0 L6 4 L0 7 L0 16 L4 18 L2 32 L3 34 L0 38 L4 40 L3 46 L5 48 L4 51 L6 53 L6 59 L8 61 L17 88 L14 91 L0 96 L0 98 L17 91 L19 93 L31 119 L44 153 L47 155 L49 153 L47 149 L49 146 L47 144 L26 91 L19 77 L14 62 L14 55 L12 53 L12 41 L10 39 L10 14 L13 11 L17 11 L19 9 L20 10 L32 4 L35 4 L37 6 L36 11 L38 9 L40 11 L41 7 L39 5 L42 1Z"/>
+<path class="m-wt" d="M654 661 L653 660 L649 664 L633 671 L623 685 L637 685 L647 675Z M403 652 L401 654 L401 685 L409 685 L408 663Z M670 640 L665 640 L658 646 L654 657 L655 659 L671 648 L672 642Z M508 507 L508 514 L511 516 L644 529 L647 527 L646 519Z M0 532 L8 532 L12 528 L22 525 L29 526 L35 517 L34 516 L25 520 L9 518 L4 515 L0 509 L0 506Z M828 500 L827 503 L831 521 L837 528 L836 537 L847 575 L847 495Z M335 485 L332 485 L326 490 L315 504 L316 508 L320 507 L335 489Z M87 484 L83 481 L67 482 L67 485 L73 488 L74 491 L64 499 L52 500 L43 505 L41 502 L41 507 L36 513 L37 514 L51 503 L67 502 L81 498 L88 490Z M404 473 L401 477 L399 495 L399 541 L397 543 L396 562 L398 625 L400 629 L402 628 L406 617 L404 552 L408 478Z M38 473 L37 472 L30 477 L14 482 L0 496 L0 500 L6 496 L10 488 L17 483 L22 484 L26 492 L28 493 L33 491 L37 486Z M448 474 L447 479 L465 498 L479 507 L494 513 L500 513 L499 505 L492 503 L473 492 L456 476 L453 471Z M407 448 L403 455 L405 461 L410 455 L410 451Z M513 444 L514 447 L525 450 L546 450 L554 452 L559 449 L552 445 L548 446 L543 444 L523 442Z M80 439 L77 441 L72 441 L75 454 L70 461 L64 463 L53 457 L49 458 L54 462 L55 470 L57 472 L64 468 L67 470 L71 469 L77 464 L77 443 L81 440Z M839 432 L836 430 L811 439 L822 474 L822 478 L820 480 L776 493 L763 500 L759 499 L715 513 L712 517 L701 520 L705 520 L707 522 L713 521 L716 523 L761 508 L767 503 L774 503 L806 491 L821 487 L824 488 L847 480 L847 450 L844 448Z M411 422 L410 434 L417 441 L422 438 L428 439 L442 456 L443 455 L432 439 L432 434 L437 428 L431 428 L425 433Z M152 421 L147 419 L140 420 L135 428 L136 429 L142 424 L151 423Z M130 438 L129 436 L125 438 L114 433 L116 420 L109 415 L102 416 L90 424 L77 428 L73 432 L74 435 L79 432 L83 437 L87 433 L97 429 L104 421 L107 420 L111 423 L109 442 L110 446 L114 450 L118 451 L122 449Z M386 361 L385 366 L410 385 L415 392 L444 414 L444 417 L440 422 L441 423 L448 418 L463 427 L481 444 L485 445 L492 442 L463 422 L457 415 L447 409 L418 385 L409 381 L409 376 L416 368 L415 362 L406 364 L393 360Z M411 366 L407 373 L404 374 L401 372 L409 365Z M629 349 L627 354 L628 371 L630 373 L632 371 L632 351Z M339 328 L367 352 L372 350 L343 325Z M628 318 L626 321 L627 345 L630 347 L632 345 L631 320Z M257 300 L257 306 L264 313 L266 312 L270 315 L269 319 L274 329 L277 348 L283 362 L293 369 L337 375 L343 378 L372 403 L375 399 L376 402 L381 402 L378 398 L376 400 L375 399 L377 395 L347 371 L332 366 L309 366 L306 364 L300 364 L288 357 L285 353 L282 342 L279 320 L269 312 L269 307 L265 301Z M626 288 L625 299 L629 300 L629 292Z M780 281 L772 289 L768 299 L777 328 L777 333 L713 353 L704 359 L705 360 L707 358 L715 360 L773 343 L777 340 L783 343 L786 349 L784 354 L785 357 L789 360 L788 367 L792 378 L791 382 L788 384 L783 383 L756 392 L755 396 L757 399 L788 389 L792 386 L794 387 L808 430 L812 432 L837 423 L812 342 L809 338 L809 331 L812 329 L815 331 L831 325 L834 326 L847 369 L847 344 L844 342 L841 330 L837 327 L838 324 L847 321 L847 313 L815 322 L809 326 L805 322 L798 299 L784 282Z M718 281 L715 279 L707 284 L696 286 L688 292 L694 291 L701 293 L710 290 L713 287 L716 288 L718 286Z M847 238 L814 248 L808 253 L808 255 L811 257 L817 257 L847 247Z M502 227 L502 230 L506 233 L540 241 L550 240 L560 245 L620 257 L625 260 L625 271 L628 269 L628 256 L636 256 L665 247 L668 244 L667 240 L663 239 L634 248 L629 253 L626 251 L560 236 L552 236 L546 231 L542 233 L528 225 L523 225 L515 229 L507 226Z M416 225 L419 229 L419 234 L464 277 L467 276 L474 281 L532 294 L539 292 L549 298 L616 312 L627 316 L633 312 L637 313 L678 300 L682 294 L675 291 L636 303 L632 306 L629 304 L621 305 L549 288 L542 290 L531 284 L476 272 L472 273 L431 234 L425 224Z M402 208 L397 212 L406 222 L409 222 L405 217 L405 209Z M443 178 L441 180 L472 210 L477 219 L479 219 L486 212 L450 178Z M477 159 L478 162 L486 166 L528 175 L557 175 L565 167 L564 165 L560 168 L550 165 L523 165 L509 162 L502 158 L496 159 L483 155 L479 155Z M1 145 L0 154 L4 155 L10 170 L13 172 L20 168 L23 172 L21 175 L15 177 L14 180 L38 235 L38 239 L32 246 L39 248 L74 230 L75 228 L72 223 L49 234 L44 230 L41 217 L37 213 L38 209 L33 198 L29 194 L30 191 L25 181 L23 166 L17 162 L13 152 L8 147Z M67 110 L66 116 L76 138 L82 145 L83 155 L104 203 L103 208 L81 219 L85 225 L167 185 L166 181 L162 179 L117 201 L114 200 L92 150 L87 144 L86 133 L82 128 L77 114 L70 109Z M200 95 L198 99 L204 113 L208 118 L210 118 L211 115 L206 103Z M847 65 L847 50 L843 50 L836 61 L818 72 L815 72 L800 63 L790 53 L783 57 L786 60 L798 65 L819 81 L828 78Z M622 36 L603 69 L603 73 L623 37Z M598 20 L595 22 L595 26 L591 32 L585 73 L582 75 L571 75 L567 79 L568 80 L599 79 L601 77 L600 75 L592 76 L589 74 L597 40Z M820 0 L808 1 L802 9 L787 20 L780 33 L790 36 L813 20 L820 9Z M537 83 L543 111 L543 118 L538 127 L543 129 L560 130 L575 146 L574 150 L576 152 L576 159 L589 158 L617 161 L625 158 L632 163 L646 162 L656 159 L668 163 L702 166 L726 179 L736 190 L740 191 L742 198 L738 204 L740 211 L738 217 L730 218 L685 232 L678 238 L687 240 L735 225 L740 222 L742 223 L755 257 L755 269 L750 268 L747 272 L750 277 L757 274 L759 268 L763 264 L769 262 L775 264 L777 261 L779 247 L781 244 L780 241 L775 238 L776 229 L771 216 L772 213 L834 195 L837 191 L834 187 L831 187 L769 207 L766 205 L762 194 L756 192 L753 188 L755 182 L753 177 L725 159 L721 159 L717 154 L708 148 L697 143 L697 139 L706 124 L713 119 L729 94 L737 87 L744 75 L741 70 L734 71 L718 59 L678 46 L697 12 L697 7 L703 0 L694 0 L693 7 L688 12 L669 44 L667 51 L663 54 L633 104 L634 111 L631 113 L622 131 L605 143 L596 152 L590 154 L587 153 L577 142 L575 136 L561 116 L555 114 L551 110 L551 99 L546 88 L546 84 L548 82 L544 80Z M727 69 L729 74 L726 76 L684 139 L678 142 L663 138 L662 133 L702 61 L707 59Z M698 57 L700 59 L699 63 L657 137 L648 140 L627 141 L626 136 L635 122 L638 112 L642 109 L673 52 L677 49Z M644 0 L640 0 L624 31 L625 33Z M215 132 L214 137 L235 182 L292 151 L296 153 L295 180 L300 184 L305 197 L301 201 L269 220 L249 230 L247 233 L248 236 L256 233 L265 243 L274 249 L275 248 L262 232 L262 228 L302 204 L306 204 L322 219 L339 239 L347 245 L349 251 L428 336 L430 340 L432 339 L437 343 L459 347 L466 355 L469 356 L478 353 L485 353 L513 360 L525 360 L534 365 L628 386 L630 399 L631 446 L634 450 L634 400 L631 386 L636 382 L644 382 L693 367 L698 361 L694 359 L646 373 L635 378 L630 375 L625 377 L535 356 L528 357 L514 351 L438 335 L313 201 L314 197 L343 182 L353 174 L393 208 L398 204 L368 175 L364 169 L403 146 L438 177 L442 173 L440 169 L414 144 L414 138 L409 131 L410 124 L407 122 L410 119 L413 120 L430 110 L433 111 L439 118 L444 119 L449 123 L451 122 L434 97 L441 45 L438 38 L442 35 L446 0 L437 0 L433 29 L434 41 L431 47 L426 88 L426 99 L429 109 L411 119 L407 117 L407 94 L409 85 L404 82 L401 86 L403 96 L400 98 L399 118 L405 125 L405 131 L398 139 L399 144 L373 158 L362 166 L358 163 L353 151 L352 140 L355 135 L350 129 L344 144 L345 156 L352 167 L352 172 L350 174 L340 177 L311 195 L308 194 L308 188 L303 180 L304 146 L306 141 L302 137 L295 148 L240 177 L237 175 L221 139 L222 135Z M360 0 L351 0 L350 29 L353 33 L350 35 L347 75 L347 89 L349 93 L346 95 L345 119 L349 124 L354 115 L355 96 L352 91 L355 89 L358 45 L357 31Z M312 0 L304 0 L304 30 L302 36 L300 86 L302 90 L298 94 L293 94 L251 116 L248 119 L249 121 L296 97 L299 99 L298 121 L302 129 L305 126 L307 106 L306 88 L308 86 L310 50 L309 29 L311 27Z M242 0 L232 0 L229 3 L227 2 L175 25 L169 17 L163 0 L156 0 L167 25 L167 29 L173 39 L195 90 L198 90 L199 87 L175 29Z M110 0 L124 61 L130 77 L139 91 L146 98 L151 101 L156 101 L162 107 L161 116 L168 135 L172 173 L183 190 L190 197 L194 198 L204 211 L214 236 L217 271 L222 281 L228 288 L231 288 L237 282 L228 270 L228 256 L232 248 L242 240 L243 237 L241 235 L232 239 L226 236 L220 218 L213 205 L188 179 L182 166 L184 159 L179 149 L180 146 L184 145 L173 118 L165 107 L161 92 L149 64 L142 58 L139 50 L140 47 L162 38 L163 33 L160 30 L157 30 L138 38 L134 37 L124 16 L120 0Z M48 0 L44 0 L42 6 L42 18 L45 21 L49 17 L50 6Z"/>
+<g class="m-lb">
+<text x="300" y="214" class="b">Grachtengordel</text><text x="196" y="292">Leidseplein</text><text x="22" y="508" class="pk">Vondelpark</text>
+<text x="318" y="470">Rijksmuseum</text><text x="250" y="560">Museumplein</text><text x="690" y="640" class="b">De Pijp</text>
+<text x="18" y="330">Helmersbuurt</text><text x="738" y="230">Amstel</text><text x="22" y="110" class="st">Kinkerstraat</text>
+</g>
+        </svg>
+        <svg class="city ov" viewBox="0 0 848 686" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="cone" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#2678ff" stop-opacity=".45"/><stop offset="1" stop-color="#2678ff" stop-opacity="0"/></radialGradient></defs>
+<path id="rtc" class="rt-c" pathLength="1" d=""/><path id="rt" class="rt" pathLength="1" d=""/>
+<g class="me" transform="translate(232 307)"><circle class="halo" r="26"/><path class="cone" d="M0 0 L-16 -38 A40 40 0 0 1 16 -38Z" id="cone"/><circle class="dot" r="9"/></g>
+<g class="cour" id="cour"><circle r="11"/><path d="M2 -7 -5 1h4l-1 6 7-8h-4z" fill="#000"/></g>
+        </svg>
+        <div id="pins"></div>
+        <div class="eta" id="eta">4 min</div>
+      </div>
+      <div class="chip"><i></i><span id="chipT">8 tasks near you</span></div>
+      <span class="demo">Demo · sample tasks</span>
+      <div class="sheet" id="sheet"><div class="hdl"></div><div class="row"><div class="ic" id="shI"></div><div><b id="nT">New task nearby</b><small id="nS">Leidseplein · 2 min away</small></div><div class="pr"><strong id="nP">€12</strong><span>Accept</span></div></div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tkw{position:relative;z-index:2;overflow:hidden;margin:-30px 0 -16px;padding:16px 0}
+.ticker{contain:paint;background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg);margin:0 -4vw;position:relative}
+.ticker div{display:inline-flex;will-change:transform;gap:44px;animation:marq 32s linear infinite;font:800 20px Archivo,sans-serif;font-stretch:120%}
+.ticker span{display:inline-flex;align-items:center;gap:44px}
+.ticker span::after{content:"";width:12px;height:14px;background:#000;clip-path:polygon(60% 0,0 58%,36% 58%,27% 100%,100% 38%,59% 38%)}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="tkw"><div class="ticker" aria-hidden="true"><div id="tick"></div></div></div>
+
+<style>
+.how{background:var(--paper);color:#0a0a0a}
+.how .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:54px}
+.how .top p{max-width:28em;color:#4b4b4b;margin:0;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.step{background:#fff;border-radius:28px;padding:30px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.step:hover{transform:translateY(-6px) rotate(-.6deg)}
+.step .n{width:48px;height:48px;border-radius:50%;background:#000;color:var(--lime);display:grid;place-items:center;font:800 20px Archivo,sans-serif;margin-bottom:60px}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{margin:0;color:#555}
+.step svg.big{position:absolute;right:-10px;top:-10px;width:130px;height:130px;opacity:.1}
+.step:nth-child(2) .n{background:var(--lime);color:#000}
+.flow{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.flow button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #000;background:transparent;color:#000;font:700 15px Archivo,sans-serif;cursor:pointer}
+.flow button[aria-pressed=true]{background:#000;color:var(--lime)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.step .n{margin-bottom:24px}}
+</style>
+<section class="how band" id="how">
+  <div class="wrap">
+    <div class="top rv"><h2>Simple. Fast. Local.</h2><p>Three steps from "I need a hand" to "done". No agencies, no long contracts — just neighbours helping neighbours, and getting paid for it.</p></div>
+    <div class="flow rv" role="group" aria-label="Choose a perspective">
+      <button aria-pressed="true" data-v="req">I need help</button><button aria-pressed="false" data-v="work">I want to earn</button>
+    </div>
+    <div class="steps" id="steps" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<style>
+.tasks{background:var(--k)}
+.tasks .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:46px}
+.tasks .top p{color:#bdbdbd;max-width:26em;margin:0}
+.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tc{position:relative;border-radius:26px;background:var(--k3);padding:24px 20px 22px;min-height:290px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s;cursor:default}
+.tc:hover{transform:translateY(-10px);background:#191f10;border-color:rgba(182,255,46,.5)}
+.tc .ill{height:120px;display:grid;place-items:center;margin-bottom:auto}
+.tc .ill svg{width:96px;height:96px;transition:transform .5s cubic-bezier(.2,1.4,.3,1)}
+.tc:hover .ill svg{transform:scale(1.15) rotate(-6deg)}
+.tc h3{font-size:20px;margin:18px 0 6px}
+.tc p{color:#a8a8a8;font-size:14px;margin:0 0 14px}
+.tc .pr{display:inline-flex;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(182,255,46,.12);color:var(--lime);font-weight:700;font-size:14px}
+@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tc:last-child{grid-column:1/-1}}
+@media(max-width:520px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tasks band" id="tasks">
+  <div class="wrap">
+    <div class="top rv"><h2>What can you ask for?</h2><p>We're launching with five everyday categories. Prices are our first guess — your survey answers will tell us if they're right.</p></div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<style>
+.join{background:var(--k);padding-top:0}
+.join h2{text-align:center;margin-bottom:14px}
+.join .sub{text-align:center;color:#bdbdbd;max-width:36em;margin:0 auto 46px;font-size:17px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.side{position:relative;border:0;text-align:left;cursor:pointer;border-radius:34px;padding:clamp(28px,4vw,48px);min-height:420px;display:flex;flex-direction:column;overflow:hidden;font:inherit;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.side:hover{transform:translateY(-8px) scale(1.01)}
+.side.a{background:var(--lime);color:#000}
+.side.b{background:#fff;color:#000}
+.side .who{font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.08);align-self:flex-start}
+.side h3{font-size:clamp(32px,4.4vw,52px);margin:26px 0 14px}
+.side p{margin:0 0 24px;font-size:17px;max-width:22em}
+.side .go{margin-top:auto;display:inline-flex;align-items:center;gap:12px;font:800 18px Archivo,sans-serif}
+.side .go i{width:56px;height:56px;border-radius:50%;background:#000;display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,1.4,.3,1)}
+.side:hover .go i{transform:translateX(10px) rotate(-45deg)}
+.side .go svg{stroke:var(--lime)}
+.side .blob{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:rgba(0,0,0,.06);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.side:hover .blob{transform:scale(1.5)}
+.side .bigic{position:absolute;right:34px;top:34px;width:88px;height:88px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.time{display:flex;justify-content:center;gap:10px;align-items:center;color:#bdbdbd;margin-top:26px;font-size:15px}
+@media(max-width:760px){.sides{grid-template-columns:minmax(0,1fr)}.side{min-height:340px}.side .bigic{width:64px;height:64px}}
+</style>
+<section class="join band" id="join">
+  <div class="wrap">
+    <h2 class="rv">Help us shape TASKO.</h2>
+    <p class="sub rv">We're two students testing whether Amsterdam needs this. Pick your side and answer a few quick questions — it really helps us decide what to build.</p>
+    <div class="sides">
+      <button class="side a rv" data-open="need-help">
+        <span class="who">For requesters</span>
+        <svg class="bigic" viewBox="0 0 88 88" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="8" width="44" height="72" rx="10"/><path d="M44 30v24M32 42h24"/></svg>
+        <h3>I need help</h3>
+        <p>Tell us which tasks you'd hand off, how often, and what a fair price looks like to you.</p>
+        <span class="go"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Start survey · 11 questions</span>
+        <span class="blob"></span>
+      </button>
+      <button class="side b rv" data-open="earn">
+        <span class="who">For taskers</span>
+        <svg class="bigic" viewBox="0 0 88 88" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="34"/><path d="M54 30c-3-4-7-5-11-5-8 0-13 6-13 19s5 19 13 19c4 0 8-1 11-5M24 40h22M24 50h22"/></svg>
+        <h3>I want to earn</h3>
+        <p>Tell us which tasks you'd take on, when you're free and what pay would make it worth it.</p>
+        <span class="go"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Start survey · 11 questions</span>
+        <span class="blob"></span>
+      </button>
+    </div>
+    <p class="time"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b6ff2e" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 2 minutes · anonymous unless you leave your email</p>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px 0;color:#8a8a8a;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{color:#cfcfcf}
+</style>
+<footer><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 22 26"><path d="M13 0 0 15h8l-2 11L22 10h-9z" fill="#b6ff2e"/></svg>TASKO</a><span>A student project in Amsterdam · demo page for idea validation</span><a href="#results" id="resLink" hidden>Survey responses</a></div></footer>
+
+<style>
+.sv{position:fixed;inset:0;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;z-index:60;background:var(--k);display:flex;flex-direction:column;opacity:0;transform:translateY(40px) scale(.98);visibility:hidden;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;will-change:transform,opacity}
+.sv.open{opacity:1;transform:none;visibility:visible;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sv.lt{background:var(--paper);color:#000}
+.svh{display:flex;align-items:center;gap:16px;padding:18px max(5vw,16px)}
+.svh .x{margin-left:auto;width:46px;height:46px;border-radius:50%;border:0;background:rgba(127,127,127,.15);color:inherit;cursor:pointer;display:grid;place-items:center;transition:transform .3s}
+.svh .x:hover{transform:rotate(90deg)}
+.bar{flex:1;max-width:420px;height:8px;border-radius:9px;background:rgba(127,127,127,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.sv.lt .bar i{background:#000}
+.cnt{font-weight:700;font-size:14px;white-space:nowrap}
+.svb{flex:1;overflow-y:auto;display:flex;justify-content:center;padding:clamp(20px,5vh,60px) max(5vw,16px) 30px}
+.q{width:100%;max-width:680px}
+.q.enter{animation:qin .55s cubic-bezier(.2,.8,.2,1)}
+.q.back{animation:qback .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes qback{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.q .kind{font-size:14px;font-weight:700;color:var(--lime);margin-bottom:12px}
+.sv.lt .q .kind{color:#4d7a00}
+.q h3{font-size:clamp(26px,3.6vw,40px);margin-bottom:10px}
+.q .hint{color:var(--grey);margin:0 0 26px}
+.sv.lt .q .hint{color:#666}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--k2);color:inherit;font:600 16px Archivo,sans-serif;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.sv.lt .opt{background:#fff;border-color:#ddd}
+@media(hover:hover){.opt:hover{border-color:var(--lime)}}
+@media(hover:hover){.sv.lt .opt:hover{border-color:#000}}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid currentColor;opacity:.5;display:grid;place-items:center;font-size:13px;font-weight:800}
+.opt[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#000;animation:tap .35s}
+.opt[aria-pressed=true] .k{opacity:1;background:#000;color:var(--lime);border-color:#000}
+@keyframes tap{40%{transform:scale(.96)}100%{transform:none}}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.scale .opt{justify-content:center;padding:0;min-height:56px;font-size:18px;font-weight:800}
+.scale+.ends{display:flex;justify-content:space-between;color:var(--grey);font-size:14px;margin-top:10px}
+.sl{padding:20px 0 10px}
+.sl output{display:block;font:900 clamp(56px,10vw,96px)/1 Archivo,sans-serif;font-stretch:125%;color:var(--lime);margin-bottom:20px;transition:transform .15s}
+.sv.lt .sl output{color:#000}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--lime) var(--p,30%),rgba(127,127,127,.25) var(--p,30%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--lime) var(--p,30%),rgba(127,127,127,.25) var(--p,30%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff;border:4px solid #000;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid #000}
+.sl .ends{display:flex;justify-content:space-between;color:var(--grey);font-size:14px}
+.fld{width:100%;font:500 18px Archivo,sans-serif;padding:18px 20px;border-radius:18px;border:1.5px solid var(--line);background:var(--k2);color:inherit;resize:vertical}
+.sv.lt .fld{background:#fff;border-color:#ddd}
+.fld+.fld{margin-top:12px}
+.svf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px) max(18px,env(safe-area-inset-bottom));border-top:1px solid rgba(127,127,127,.18)}
+.svf .btn.ghost{color:inherit;box-shadow:inset 0 0 0 1.5px rgba(127,127,127,.35)}
+.svf .btn.ghost[disabled]{opacity:.3;cursor:default}
+.svf .btn.lime[disabled]{opacity:.35;cursor:default;transform:none;box-shadow:none}
+.sv.lt .svf .btn.lime{background:#000;color:var(--lime)}
+.svf small{color:var(--grey);font-size:13px}
+.okb{margin-top:18px;min-height:50px;padding:0 26px}.okb[disabled]{opacity:.35;cursor:default;transform:none;box-shadow:none}.sv.lt .okb{background:#000;color:var(--lime)}
+.err{color:#ff6b6b;font-size:14px;min-height:20px;margin-top:10px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.svf small{display:none}}
+.done{text-align:center;padding-top:6vh}
+.done .badge{width:120px;height:120px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto 30px;animation:pop2 .7s cubic-bezier(.2,1.6,.4,1)}
+.done .badge svg{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .35s forwards}
+@keyframes pop2{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.done h3{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+.done p{color:var(--grey);max-width:30em;margin:0 auto 28px}
+.done .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:80}
+</style>
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-labelledby="qtitle">
+  <div class="svh"><a class="logo" href="#top" style="color:inherit"><svg viewBox="0 0 22 26"><path d="M13 0 0 15h8l-2 11L22 10h-9z" fill="#b6ff2e"/></svg>TASKO</a><div class="bar"><i id="barI"></i></div><span class="cnt" id="cnt">1 / 10</span><button class="x" id="close" aria-label="Close survey"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="svb"><div class="q" id="q"></div></div>
+  <div class="svf" id="svf"><button class="btn ghost" id="back">Back</button><small id="tip">Tap an answer to continue</small><button class="btn lime" id="next">Send answers</button></div>
+</div>
+<canvas class="conf" id="conf"></canvas>
+
+<style>
+.res{position:fixed;inset:0;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;z-index:70;background:var(--paper);color:#111;overflow-y:auto;display:none}
+.res.open{display:block;animation:fade .4s}
+.res .wrap{padding-top:26px;padding-bottom:70px}
+.res .hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.res h2{font-size:clamp(28px,4vw,42px)}
+.res .lock{display:inline-flex;align-items:center;gap:6px;color:#666;font-size:14px;margin-bottom:22px}
+.res .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.res .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #000;background:transparent;color:#000;font:700 15px Archivo,sans-serif;cursor:pointer}
+.res .tabs button[aria-pressed=true]{background:#000;color:var(--lime)}
+.res .tabs em{font-style:normal;opacity:.6;margin-left:4px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#000;color:#fff;border-radius:20px;padding:16px 18px}
+.kpi:first-child{background:var(--lime);color:#000}
+.kpi b{display:block;font:900 clamp(26px,3vw,36px)/1.1 Archivo,sans-serif;font-stretch:115%;white-space:nowrap}
+.kpi span{font-size:13px;opacity:.75}
+.rq{background:#fff;border-radius:22px;padding:20px;margin-bottom:14px}
+.rq h4{margin:0 0 12px;font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rq h4 small{font-weight:500;color:#777;font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.days{display:flex;align-items:flex-end;gap:4px;height:110px;padding-top:6px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:#777}
+.days i{display:block;width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:#000;min-height:2px}
+.days div.t i{background:var(--lime2)}
+.days b{font-size:11px;color:#111}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;color:#777;font-weight:600;padding:8px 10px;border-bottom:1px solid #eee}
+.tbl td{padding:11px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.tbl tr.r{cursor:pointer}.tbl tr.r:hover td{background:#fafaf5}
+.tbl td.n{text-align:right;white-space:nowrap;font-weight:700}
+.tbl td.d{white-space:nowrap;color:#555}
+.tbl td.e{font-weight:600;overflow-wrap:anywhere}
+.tbl tr.x td{background:#fafaf5;padding:4px 10px 16px}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 20px;font-size:13.5px}
+.ans p{margin:0}.ans span{display:block;color:#777;font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--lime);color:#000;font-size:11.5px;font-weight:800;margin-left:6px;vertical-align:1px}
+.srch{width:100%;max-width:320px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #ddd;font:16px Archivo,sans-serif;background:#fff;color:#111;margin-bottom:10px}
+.rrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:14px;margin:6px 0}
+.rrow .b{height:14px;border-radius:9px;background:#eee;overflow:hidden}
+.rrow .b i{display:block;height:100%;background:#000;border-radius:9px}
+.rrow span:last-child{text-align:right;font-weight:700}
+.big{font:900 40px Archivo,sans-serif;font-stretch:120%}
+.muted{color:#666}
+.res .btn.dk{background:#000;color:var(--lime)}
+.denied{max-width:30em;margin:12vh auto;text-align:center}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}.grid2{grid-template-columns:minmax(0,1fr)}.ans{grid-template-columns:minmax(0,1fr)}
+.tbl thead{display:none}.tbl tr.r{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid #eee}.tbl tr.r td{border:0;padding:2px 4px}.tbl tr.r td.e{grid-column:1/-1}.tbl tr.r td.n{grid-row:1;grid-column:2}.tbl tr.r td.n::before{content:'Likely ';font-weight:500;color:#777}.tbl tr.r td.hm{display:none}.rrow{grid-template-columns:minmax(0,1fr) 3em}.rrow .b{grid-column:1/-1;order:3}}
+</style>
+<div class="res" id="res" role="dialog" aria-modal="true" aria-label="Survey responses">
+  <div class="wrap">
+    <div class="hd"><h2>Survey responses</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dk" id="copyCsv">Copy as CSV</button><a class="btn ghost" href="#top" style="color:#000;box-shadow:inset 0 0 0 1.5px #000">Close</a></div></div>
+    <div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Only you can see this page · testers are kept apart and not counted</div>
+    <div class="tabs" id="rtabs"><button aria-pressed="true" data-r="req">Requesters <em id="cReq"></em></button><button aria-pressed="false" data-r="work">Taskers <em id="cWork"></em></button></div>
+    <div id="rbody"><p class="muted">Loading responses…</p></div>
+  </div>
+</div>
+
+<style>
+/* phone layout */
+@media(max-width:760px){
+.band{padding:56px 0}
+h2{font-size:clamp(28px,8vw,38px)}
+nav .wrap{height:60px}.logo{font-size:19px}nav .btn{min-height:38px;padding:0 14px;font-size:13px}
+.hero{min-height:auto;padding:88px 0 48px}.hero .wrap{gap:32px}
+.hero h1{font-size:clamp(40px,12.5vw,56px);margin:16px 0 14px}
+.hero p.lead{font-size:16px;margin-bottom:22px}
+.hero .cta .btn{flex:1 1 auto;justify-content:center;min-height:48px;padding:0 18px;font-size:15px}
+.facts{gap:14px 20px;margin-top:26px}.facts strong{font-size:18px}.facts div{font-size:13px}
+.pill{font-size:12.5px}
+.ticker{padding:11px 0}.ticker div{font-size:15px;gap:28px}.ticker span{gap:28px}
+.how .top,.tasks .top{margin-bottom:26px}.how .top p,.tasks .top p{font-size:15px}
+.step{padding:20px;border-radius:22px;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:start}
+.step .n{width:40px;height:40px;font-size:17px;margin:0;grid-row:span 2}
+.step h3{font-size:19px;margin:6px 0 4px}.step p{font-size:14.5px}
+.step svg.big{display:none}
+.steps{gap:12px}
+.tgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+.tc,.tc:last-child{grid-column:auto;min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:14px;align-items:center;padding:14px 16px;border-radius:20px}
+.tc .ill{grid-row:1/4}.tc .pr{justify-self:start}
+.tc:hover{transform:none}
+.tc .ill{flex:none;width:54px;height:54px;margin:0;border-radius:16px;background:rgba(182,255,46,.08)}
+.tc .ill svg{width:34px;height:34px}
+.tc h3{font-size:16.5px;margin:0 0 2px;font-stretch:110%}
+.tc p{font-size:13px;margin:0 0 6px;line-height:1.4}
+.tc .pr{padding:3px 9px;font-size:12.5px}
+.join .sub{font-size:15px;margin-bottom:26px}
+.sides{gap:12px}
+.side{min-height:0;padding:22px;border-radius:24px}
+.side .who{font-size:12.5px;padding:5px 10px}
+.side .bigic{width:46px;height:46px;right:20px;top:20px}
+.side h3{font-size:30px;margin:16px 0 8px}
+.side p{font-size:15px;margin-bottom:18px}
+.side .go{font-size:15px;gap:10px}.side .go i{width:44px;height:44px}
+.side .blob{width:180px;height:180px;right:-50px;bottom:-50px}
+.time{font-size:13px;margin-top:18px}
+footer{padding:28px 0;font-size:13px}
+.svh{padding:12px 16px;gap:10px}.svh .logo{font-size:17px}.svh .x{width:40px;height:40px}
+.svb{padding:22px 16px 20px}
+.q h3{font-size:24px}.q .hint{margin-bottom:18px;font-size:14px}
+.opt{min-height:50px;padding:10px 14px;font-size:15px;border-radius:14px}
+.sl output{font-size:64px}
+.svf{padding:12px 16px max(12px,env(safe-area-inset-bottom))}.svf .btn{min-height:46px;padding:0 20px}
+.done h3{font-size:32px}.done .badge{width:90px;height:90px;margin-bottom:20px}
+}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Optional: paste a Google Apps Script / Formspree URL here when hosting the page yourself */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwm0OnR4VrV2XnCVDQVf9cIJC4gksfLrPpinUPidj38cc-qRVMpgEHSAWOl9Qp9Nufi/exec';
+/* Google Apps Script receiver (Extensions > Apps Script in a Google Sheet, deploy as web app, access: Anyone):
+   function doPost(e){const d=JSON.parse(e.postData.contents);const sh=SpreadsheetApp.getActive().getSheetByName(d.survey)||SpreadsheetApp.getActive().insertSheet(d.survey);
+   const keys=Object.keys(d);if(sh.getLastRow()===0)sh.appendRow(keys);const head=sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0];
+   sh.appendRow(head.map(k=>{const v=d[k];return Array.isArray(v)?v.join('; '):(v&&typeof v==='object'?JSON.stringify(v):v)}));return ContentService.createTextOutput('ok')} */
+
+/* ---------- content ---------- */
+const AREAS=['Centrum','West','Zuid','Oost','Noord','Nieuw-West','Zuidoost','Outside Amsterdam'];
+const CATS=['Dog walking / pet care','Parcel pick-up & delivery','Moving & lifting','Garden & plant care','Second-hand swaps','Groceries & errands','Cleaning','Something else'];
+const SAMPLE=[['Walk Luna in Vondelpark','Vondelpark · 25 min',12,'dog','vondel'],['Water plants on a houseboat','Keizersgracht · 20 min',10,'leaf','keizers'],['Pick up a parcel at PostNL','Kinkerstraat · 15 min',8,'box','kinker'],['Carry a sofa up 3 floors','Stadhouderskade · 30 min',25,'home','pijp'],['Swap: bike lights for a lamp','Negen Straatjes · 10 min',0,'swap','negen'],['Help hang two paintings','Spiegelgracht · 20 min',15,'home','spiegel'],['Groceries from Albert Heijn','Amstel · 20 min',9,'box','magere'],['Return a parcel near the Rijks','Museumplein · 15 min',6,'box','rijks']];
+const MAP={"u":[232,307],"r":{"vondel":[123,508,"M232 307 L232 316 L260 354 L274 368 L292 377 L297 386 L174 439 L172 444 L191 491 L176 497 L173 491 L167 488 L123 508"],"rijks":[370,408,"M232 307 L232 316 L260 354 L274 368 L290 377 L319 377 L335 381 L348 392 L356 394 L370 408"],"keizers":[519,294,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L322 320 L328 339 L336 348 L435 422 L450 408 L459 414 L512 422 L539 301 L537 298 L519 294"],"pijp":[640,516,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L322 320 L328 339 L336 348 L357 362 L393 393 L400 395 L440 424 L475 453 L489 458 L494 482 L501 490 L504 501 L504 518 L508 522 L634 536 L652 534 L651 519 L640 516"],"magere":[721,321,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L322 320 L328 339 L336 348 L357 362 L393 393 L400 395 L440 424 L475 453 L492 456 L501 451 L516 464 L521 464 L525 460 L538 463 L577 461 L589 467 L660 475 L692 468 L698 449 L706 439 L712 424 L714 412 L699 361 L700 352 L694 330 L721 321"],"kinker":[107,179,"M232 307 L226 307 L208 290 L205 274 L208 239 L199 214 L173 186 L167 175 L165 162 L156 159 L110 180 L107 179"],"negen":[410,110,"M232 307 L226 307 L208 290 L205 274 L207 231 L211 228 L219 229 L227 237 L235 239 L237 235 L296 202 L305 194 L323 186 L352 167 L357 167 L394 143 L393 135 L409 122 L410 110"],"spiegel":[440,366,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L331 343 L396 395 L402 396 L414 379 L453 385 L457 371 L440 366"]}};
+const ICON={
+ dog:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 52c0-12 10-20 22-20h10l8-10 6 4-2 10 10 6-4 8H64v22H54V64H36v12H26V60"/><circle cx="66" cy="40" r="2" fill="#b6ff2e"/><path d="M22 52l-8-6"/></svg>',
+ box:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linejoin="round"><path d="M48 14 80 30v36L48 82 16 66V30z"/><path d="M16 30l32 16 32-16M48 46v36M32 22l32 16"/></svg>',
+ home:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 46 48 18l34 28M24 38v40h48V38"/><rect x="40" y="54" width="16" height="24"/></svg>',
+ leaf:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 74C20 40 44 20 78 18c2 34-18 58-52 56z"/><path d="M22 74 56 40"/></svg>',
+ swap:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 36h52l-12-12M76 60H24l12 12"/></svg>'};
+const TASKS=[['dog','Walk someone\'s dog','A quick lap around the park while the owner is in class or at work.','€8–15'],['box','Pick up or move packages','Missed delivery? Someone nearby grabs it from the pick-up point.','€5–10'],['home','Help at home & small moves','Carry boxes, assemble furniture, survive the Amsterdam stairs.','€15–30'],['leaf','Take care of the garden','Water plants, rake leaves, look after the balcony while you travel.','€8–15'],['swap','Swap between individuals','Trade things you no longer use with people in your area.','Free / small fee']];
+const STEPS={
+ req:[['Post a task','Describe what you need, where and when. It takes less than a minute.','phone'],['Someone nearby accepts','A verified person in your neighbourhood picks it up — often within minutes.','people'],['Get it done, pay in-app','The task is completed and the helper gets paid. You both leave a review.','check']],
+ work:[['Spot a task on the map','See small paid tasks around you, with the price shown upfront.','phone'],['Accept and do it','Most tasks take 15–30 minutes. Fit them between lectures or shifts.','people'],['Get paid, build reputation','Money lands in your account and good reviews unlock better tasks.','check']]};
+const SICON={phone:'<svg class="big" viewBox="0 0 130 130" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".08"><rect x="38" y="16" width="54" height="98" rx="12"/><path d="M65 50v30M50 65h30"/></svg>',people:'<svg class="big" viewBox="0 0 130 130" fill="none" stroke="#000" stroke-width="5" opacity=".08"><circle cx="50" cy="48" r="16"/><circle cx="88" cy="54" r="12"/><path d="M20 104c4-20 18-30 30-30s26 10 30 30M76 90c6-10 22-12 34 4"/></svg>',check:'<svg class="big" viewBox="0 0 130 130" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".08"><circle cx="65" cy="65" r="44"/><path d="M46 66l13 13 26-28"/></svg>'};
+
+const SURVEYS={
+ 'need-help':{key:'req',light:false,q:[
+  {id:'email',t:'email',k:'Before we start',h:'What\'s your email?',s:'We only use it to invite you to TASKO and share what we learn. No spam.'},
+  {id:'who',t:'single',k:'About you',h:'Which best describes you?',o:['University student','Working professional','Parent','Retired','Other']},
+  {id:'area',t:'single',k:'About you',h:'Where in Amsterdam do you live?',o:AREAS},
+  {id:'needs',t:'multi',k:'Your needs',h:'In the last 3 months, which of these did you need help with?',s:'Pick all that apply.',o:CATS},
+  {id:'solved',t:'single',k:'Your needs',h:'The last time, how did you solve it?',o:['Did it myself','Asked a friend or neighbour','Paid a company or app','Didn\'t get it done']},
+  {id:'freq',t:'single',k:'Using TASKO',h:'How often would you post a task?',o:['Every week','1–3 times a month','A few times a year','Probably never']},
+  {id:'pay',t:'slider',k:'Price',h:'What would you pay for a typical 20-minute task?',min:0,max:40,v:10,u:'€'},
+  {id:'trust',t:'multi',k:'Trust',h:'What would make you comfortable letting someone you don\'t know help you?',s:'Pick up to three.',max:3,o:['Verified ID','Ratings & reviews','Payment held until done','Insurance for damage','Verified student badge','Chat before accepting']},
+  {id:'worry',t:'single',k:'Trust',h:'What\'s your biggest worry about an app like this?',o:['Safety & strangers','Quality of the work','Price too high','Nobody available when I need it','No real worry']},
+  {id:'likely',t:'scale',k:'Your verdict',h:'How likely are you to use TASKO when it launches?'},
+  {id:'comment',t:'text',k:'Last one',h:'Anything else you\'d like to tell us?',s:'Optional. Ideas, doubts, a task you\'d post tomorrow…'}]},
+ 'earn':{key:'work',light:true,q:[
+  {id:'email',t:'email',k:'Before we start',h:'What\'s your email?',s:'We only use it to invite you to TASKO and share what we learn. No spam.'},
+  {id:'who',t:'single',k:'About you',h:'Which best describes you?',o:['University student','Working part-time','Between jobs','Retired','Other']},
+  {id:'area',t:'single',k:'About you',h:'Where in Amsterdam do you live?',o:AREAS},
+  {id:'tasks',t:'multi',k:'Tasks',h:'Which tasks would you happily do?',s:'Pick all that apply.',o:CATS},
+  {id:'hours',t:'single',k:'Availability',h:'How many hours a week could you spend on tasks?',o:['Less than 2','2–5 hours','5–10 hours','More than 10']},
+  {id:'when',t:'multi',k:'Availability',h:'When are you usually free?',s:'Pick all that apply.',o:['Weekday mornings','Weekday afternoons','Weekday evenings','Weekends']},
+  {id:'minpay',t:'slider',k:'Pay',h:'What\'s the minimum you\'d accept for a 20-minute task?',min:0,max:40,v:10,u:'€'},
+  {id:'dist',t:'single',k:'Distance',h:'How far would you go for a task?',o:['Walking distance (10 min)','A short bike ride (15 min)','Anywhere in the city']},
+  {id:'now',t:'multi',k:'Today',h:'How do you earn extra money today?',s:'Pick all that apply.',o:['Delivery apps','Temp-work apps','Babysitting / tutoring','Hospitality job','Nothing yet']},
+  {id:'likely',t:'scale',k:'Your verdict',h:'How likely are you to sign up as a tasker at launch?'},
+  {id:'comment',t:'text',k:'Last one',h:'Anything else you\'d like to tell us?',s:'Optional. Ideas, doubts, the kind of task you\'d love to do…'}]}
+};
+
+/* ---------- landing ---------- */
+const tick=SAMPLE.map(s=>`<span>${esc(s[0])} ${s[2]?'· €'+s[2]:'· swap'}</span>`).join('');
+$('#tick').innerHTML=tick+tick;
+$('#tgrid').innerHTML=TASKS.map(t=>`<article class="tc rv"><div class="ill">${ICON[t[0]]}</div><h3>${t[1]}</h3><p>${t[2]}</p><span class="pr">${t[3]}</span></article>`).join('');
+function steps(v){$('#steps').innerHTML=STEPS[v].map((s,i)=>`<div class="step rv in" style="animation:fade .6s ${i*.1}s both">${SICON[s[2]]}<div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
+steps('req');
+$$('.flow button').forEach(b=>b.onclick=()=>{$$('.flow button').forEach(x=>x.setAttribute('aria-pressed',x===b));steps(b.dataset.v)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.tgrid,.sides')?(i%5)*.08:0)+'s';io.observe(el)});
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>30),{passive:true});
+
+/* live map */
+const INTRO=document.documentElement.classList.contains('intro');
+if(INTRO){setTimeout(()=>{document.documentElement.classList.remove('intro');['#sp','.wipe','.wipe.b'].forEach(q=>{const n=document.querySelector(q);n&&n.remove()})},3600)}
+const pinsEl=$('#pins'),PINS=SAMPLE.map((t,i)=>{const r=MAP.r[t[4]];const el=document.createElement('div');el.className='tp';el.style.left=(r[0]/848*100)+'%';el.style.top=(r[1]/686*100)+'%';el.style.animationDelay=((INTRO?3.2:1.2)+i*.12)+'s';el.innerHTML=`<div class="bub">${ICON[t[3]]}</div><b>${t[2]?'€'+t[2]:'Swap'}</b>`;pinsEl.appendChild(el);return el});
+let cur=-1,raf=0;
+function show(i){
+ const t=SAMPLE[i],r=MAP.r[t[4]];cur=i;
+ PINS.forEach((p,j)=>p.classList.toggle('act',j===i));
+ const rt=$('#rt'),rc=$('#rtc'),co=$('#cour'),eta=$('#eta');
+ [rt,rc].forEach(p=>{p.classList.remove('on');p.setAttribute('d',r[2]);p.getBoundingClientRect();p.classList.add('on')});
+ const len=rt.getTotalLength(),mins=Math.max(2,Math.round(len/42));
+ eta.classList.remove('on');eta.style.left=(r[0]/848*100)+'%';eta.style.top=(r[1]/686*100)+'%';eta.textContent=mins+' min by bike';setTimeout(()=>eta.classList.add('on'),900);
+ const a=Math.atan2(r[1]-MAP.u[1],r[0]-MAP.u[0])*180/Math.PI+90;$('#cone').setAttribute('transform',`rotate(${a})`);
+ const sh=$('#sheet');sh.classList.remove('show');
+ setTimeout(()=>{$('#nT').textContent=t[0];$('#nS').textContent=t[1]+' · '+mins+' min away';$('#nP').textContent=t[2]?'€'+t[2]:'Swap';$('#shI').innerHTML=ICON[t[3]];sh.classList.add('show')},380);
+ cancelAnimationFrame(raf);co.classList.remove('on');
+ if(reduce)return;
+ const t0=performance.now()+1500,dur=2600;
+ const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur)),e=k<.5?2*k*k:1-(-2*k+2)**2/2,pt=rt.getPointAtLength(e*len);co.setAttribute('transform',`translate(${pt.x} ${pt.y})`);if(now>=t0)co.classList.add('on');if(k<1)raf=requestAnimationFrame(step);else setTimeout(()=>co.classList.remove('on'),900)};
+ raf=requestAnimationFrame(step);
+}
+let loop=0,mapOn=true;const mapEl=$('#map');
+function startLoop(){if(reduce||loop)return;loop=setInterval(()=>show((cur+1)%SAMPLE.length),5200)}
+function stopLoop(){clearInterval(loop);loop=0}
+new IntersectionObserver(es=>es.forEach(e=>{mapOn=e.isIntersecting;mapEl.classList.toggle('paused',!mapOn);mapOn&&!document.hidden?startLoop():stopLoop()}),{threshold:.05}).observe(mapEl);
+document.addEventListener('visibilitychange',()=>{document.hidden||!mapOn?stopLoop():startLoop()});
+setTimeout(()=>{show(0);if(mapOn)startLoop()},INTRO?3600:2200);
+
+/* ---------- storage ---------- */
+let dbP=null;
+function getDb(){if(!dbP)dbP=(window.claude&&window.claude.use?window.claude.use('db'):Promise.resolve(null)).catch(()=>null);return dbP}
+getDb();
+const TESTERS=[]; /* testers are recognised privately in the Google Sheet (Testers tab) */
+const isTester=e=>TESTERS.includes(String(e||'').trim().toLowerCase());
+let userP=null;function getUser(){if(!userP)userP=(window.claude&&window.claude.use?window.claude.use('user'):Promise.resolve(null)).catch(()=>null);return userP}
+async function save(key,data){
+ let ok=false;const now=new Date().toISOString();
+ data={...data,email:String(data.email||'').trim().toLowerCase(),tester:isTester(data.email),at:now};
+ try{const db=await getDb(),u=await getUser();const id=u?await u.id():null;
+  if(db&&id){const ref=db.doc(key+'/'+id);let prev=null;try{const g=await ref.get();prev=g&&(g.exists===false?null:(g.data?g.data():g))}catch(e){}
+   const sameTester=prev&&prev.tester&&data.tester;
+   await ref.set({...data,firstAt:sameTester||(prev&&prev.email===data.email)?(prev.firstAt||prev.at||now):now,runs:(prev&&prev.email===data.email?(prev.runs||1):0)+1});ok=true}}catch(e){console.warn('db',e)}
+ if(ENDPOINT){try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({survey:key,...data})});ok=true}catch(e){console.warn('endpoint',e)}}
+ try{const k='tasko-'+key;const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(data);localStorage.setItem(k,JSON.stringify(a))}catch(e){}
+ return ok;
+}
+getUser().then(async u=>{try{if(u&&await u.isOwner())$('#resLink').hidden=false}catch(e){}});
+
+
+/* ---------- survey engine ---------- */
+let S=null,idx=0,ans={};
+const sv=$('#sv');
+function open(name){
+ S=SURVEYS[name];if(!S)return;idx=0;ans=lastEmail?{email:lastEmail}:{};
+ sv.classList.toggle('lt',S.light);sv.classList.add('open');document.body.style.overflow='hidden';
+ $('#svf').style.display='';render('enter');
+}
+function close(){sv.classList.remove('open');document.body.style.overflow='';if(['#need-help','#earn'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search+'#join')}
+$$('[data-open]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.open});
+$('#close').onclick=close;
+
+const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;let lastEmail='';
+function valid(q){const a=ans[q.id];if(q.t==='multi')return Array.isArray(a)&&a.length>0;if(q.t==='text'||q.t==='slider')return true;if(q.t==='email')return EMRE.test(a||'');return a!==undefined}
+const OKB=q=>`<button class="btn lime okb" id="okb"${valid(q)?'':' disabled'}>OK <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`;
+function render(dir){
+ const q=S.q[idx],n=S.q.length;
+ $('#barI').style.width=((idx)/n*100+100/n/2)+'%';$('#cnt').textContent=(idx+1)+' / '+n;
+ let body='';
+ if(q.t==='single'||q.t==='multi'){const a=ans[q.id];body=`<div class="opts">${q.o.map((o,i)=>{const on=q.t==='multi'?(a||[]).includes(o):a===o;return `<button class="opt" data-v="${esc(o)}" aria-pressed="${on}"><span class="k">${q.t==='multi'?(on?'✓':''):String.fromCharCode(65+i)}</span>${esc(o)}</button>`}).join('')}</div>`}
+ if(q.t==='scale'){body=`<div class="scale">${Array.from({length:10},(_,i)=>`<button class="opt" data-v="${i+1}" aria-pressed="${ans[q.id]===i+1}">${i+1}</button>`).join('')}</div><div class="ends"><span>Not likely</span><span>Definitely</span></div>`}
+ if(q.t==='slider'){if(ans[q.id]===undefined)ans[q.id]=q.v;body=`<div class="sl"><output id="out">${q.u}${ans[q.id]}</output><input type="range" id="rng" min="${q.min}" max="${q.max}" value="${ans[q.id]}" aria-label="${esc(q.h)}"><div class="ends"><span>${q.u}${q.min}</span><span>${q.u}${q.max}+</span></div></div>`}
+ if(q.t==='email'){body=`<input class="fld" id="em" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" value="${esc(ans[q.id]||'')}" aria-label="Email">`+OKB(q)}
+ if(q.t==='text'){body=`<textarea class="fld" id="cm" rows="4" placeholder="Type here (optional)" aria-label="Comment">${esc(ans[q.id]||'')}</textarea>`}
+ if(q.t==='multi'||q.t==='slider')body+=OKB(q);
+ $('#q').className='q '+(dir||'');void $('#q').offsetWidth;
+ $('#q').innerHTML=`<div class="kind">${esc(q.k)}</div><h3 id="qtitle">${esc(q.h)}</h3><p class="hint">${esc(q.s||(q.t==='single'?'Pick one.':q.t==='scale'?'1 = not at all, 10 = definitely.':q.t==='slider'?'Drag to set an amount.':''))}</p>${body}<div class="err" id="err" role="alert"></div>`;
+ const last=idx===n-1;$('#back').disabled=idx===0;$('#next').style.display=last?'':'none';$('#next').textContent='Send answers';$('#next').disabled=false;
+ $('#tip').textContent=q.t==='single'||q.t==='scale'?'Tap an answer to continue':last?'Then send your answers':'Tap OK to continue';
+ bind(q);if(q.t==='email'&&!('ontouchstart' in window))setTimeout(()=>$('#em')&&$('#em').focus(),400);
+}
+function bind(q){
+ $$('#q .opt').forEach(b=>b.onclick=()=>{
+  const v=q.t==='scale'?+b.dataset.v:b.dataset.v;
+  if(q.t==='multi'){let a=ans[q.id]||[];if(a.includes(v))a=a.filter(x=>x!==v);else{if(q.max&&a.length>=q.max){$('#err').textContent='You can pick up to '+q.max+'.';return}a=[...a,v]}ans[q.id]=a;$('#err').textContent='';b.setAttribute('aria-pressed',a.includes(v));b.querySelector('.k').textContent=a.includes(v)?'✓':''}
+  else{ans[q.id]=v;$$('#q .opt').forEach(x=>x.setAttribute('aria-pressed',x===b));setTimeout(next,320)}
+  const ok=$('#okb');if(ok)ok.disabled=!valid(q);
+ });
+ const r=$('#rng');if(r){const upd=()=>{ans[q.id]=+r.value;$('#out').textContent=q.u+r.value+(+r.value>=q.max?'+':'');r.style.setProperty('--p',(r.value-q.min)/(q.max-q.min)*100+'%');$('#out').style.transform='scale(1.06)';setTimeout(()=>$('#out').style.transform='',150)};r.oninput=upd;upd()}
+ const em=$('#em');if(em){em.oninput=()=>{ans[q.id]=em.value.trim();$('#okb').disabled=!valid(q);$('#err').textContent=''};em.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();next()}}}
+ const cm=$('#cm');if(cm)cm.oninput=()=>{ans[q.id]=cm.value.trim()};
+ const ok=$('#okb');if(ok)ok.onclick=next;
+}
+async function next(){
+ const q=S.q[idx];if(!valid(q)){if(q.t==='email')$('#err').textContent='Enter a full email address, like name@example.com.';return}
+ if(q.t==='email')lastEmail=ans[q.id];
+ if(idx<S.q.length-1){idx++;render('enter');return}
+ $('#next').disabled=true;$('#next').textContent='Sending…';
+ const data={...ans,at:new Date().toISOString()};
+ const ok=await save(S.key,data);
+ finish(ok);
+}
+function finish(ok){
+ $('#barI').style.width='100%';$('#svf').style.display='none';
+ const other=S.key==='req'?['earn','Also want to earn?']:['need-help','Also need help sometimes?'];
+ $('#q').className='q enter';
+ $('#q').innerHTML=`<div class="done"><div class="badge"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You're in. Thank you!</h3><p>${ok?'Your answers were saved. ':''}Every response helps us decide what TASKO should be. Share it with a friend — the more answers, the better we build.</p><div class="row"><button class="btn lime" id="other">${other[1]}</button><button class="btn ghost" id="share" style="color:inherit">Copy link to share</button></div><p class="err" id="shareMsg" style="color:inherit"></p></div>`;
+ $('#other').onclick=()=>{location.hash=other[0];open(other[0])};
+ $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('#shareMsg').textContent='Link copied.'}catch(e){$('#shareMsg').textContent='Copy the address from your browser bar.'}};
+ confetti();
+}
+$('#next').onclick=next;
+$('#back').onclick=()=>{if(idx>0){idx--;render('back')}};
+addEventListener('keydown',e=>{if(!sv.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){const q=S&&S.q[idx];if(q&&(q.t==='multi'||q.t==='slider')&&valid(q)&&$('#svf').style.display!=='none'){e.preventDefault();next()}}});
+
+/* confetti */
+function confetti(){
+ if(reduce)return;const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.scale(dpr,dpr);const P=Array.from({length:innerWidth<600?80:140},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:Math.random()*6+4,c:['#b6ff2e','#ffffff','#8fdc00','#000000'][Math.random()*4|0],a:Math.random()*6}));
+ let t=0;(function f(){x.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+/* ---------- results (owner only) ---------- */
+let rKey='req',rows={req:[],work:[]},open1=null,qry='';
+const fmtD=iso=>{const d=new Date(iso);return isNaN(d)?'—':d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+const dayKey=iso=>{const d=new Date(iso);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function dedupe(list){const m=new Map();for(const r of list){const k=(r.email||'').toLowerCase()||Math.random();const p=m.get(k);if(!p||String(r.at)>String(p.at))m.set(k,{...r,runs:Math.max(r.runs||1,(p&&p.runs||0)+(p?1:0)),firstAt:p?(p.firstAt||p.at):(r.firstAt||r.at)})}return [...m.values()].map(r=>({...r,tester:r.tester||isTester(r.email)}))}
+async function loadResults(){
+ $('#rbody').innerHTML='<p class="muted">Loading responses…</p>';
+ const u=await getUser();let owner=false;try{owner=u?await u.isOwner():false}catch(e){}
+ const db=await getDb();
+ if(u&&!owner){$('#rbody').innerHTML='<div class="denied"><h3 style="font-size:28px;margin-bottom:10px">This page is private</h3><p class="muted">Only the owner of TASKO can see the survey responses.</p></div>';$('#copyCsv').hidden=true;return}
+ if(!db){rows={req:dedupe(JSON.parse(localStorage.getItem('tasko-req')||'[]')),work:dedupe(JSON.parse(localStorage.getItem('tasko-work')||'[]'))};drawRes('Shared database not reachable here: showing answers sent from this browser only.');return}
+ try{for(const k of ['req','work']){const snap=await db.collection(k).get();rows[k]=dedupe((snap.docs||snap).map(d=>d.data?d.data():d))}drawRes('')}
+ catch(e){$('#rbody').innerHTML='<p class="muted">Couldn\'t load the responses. Reload the page and try again.</p>'}
+}
+function drawRes(msg){
+ const S2=Object.values(SURVEYS).find(s=>s.key===rKey),ALL=rows[rKey],R=ALL.filter(r=>!r.tester),T=ALL.filter(r=>r.tester);
+ $('#cReq').textContent=rows.req.filter(r=>!r.tester).length;$('#cWork').textContent=rows.work.filter(r=>!r.tester).length;
+ const lk=R.map(r=>+r.likely).filter(n=>n>0),pq=S2.q.find(q=>q.t==='slider'),pv=R.map(r=>+r[pq.id]).filter(n=>!isNaN(n));
+ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,nps=lk.length?Math.round((lk.filter(n=>n>=9).length-lk.filter(n=>n<=6).length)/lk.length*100):'–';
+ const today=dayKey(new Date().toISOString());
+ let h=msg?`<p class="muted">${esc(msg)}</p>`:'';
+ h+=`<div class="kpis"><div class="kpi"><b>${R.length}</b><span>real responses</span></div><div class="kpi"><b>${R.filter(r=>dayKey(r.at)===today).length}</b><span>today</span></div><div class="kpi"><b>${lk.length?avg(lk).toFixed(1):'–'}</b><span>likely to use (1–10)</span></div><div class="kpi"><b>${nps}</b><span>NPS</span></div><div class="kpi"><b>${pv.length?'€'+avg(pv).toFixed(1):'–'}</b><span>${rKey==='req'?'avg price willing to pay':'avg minimum pay'}</span></div></div>`;
+ // per day, last 14 days
+ const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+ const per=days.map(d=>{const k=dayKey(d.toISOString());return [d,R.filter(r=>dayKey(r.at)===k).length,k===today]}),mx=Math.max(1,...per.map(p=>p[1]));
+ h+=`<div class="grid2"><div class="rq"><h4>Responses per day <small>last 14 days</small></h4><div class="days">${per.map(([d,n,t])=>`<div class="${t?'t':''}" title="${d.toDateString()}: ${n}"><b>${n||''}</b><i style="height:${n/mx*70}%"></i>${d.getDate()}</div>`).join('')}</div></div>`;
+ h+=`<div class="rq"><h4>Testers <small>not counted in the results</small></h4>${T.length?T.map(t=>`<p style="margin:6px 0"><b>${esc(t.email)}</b><span class="tag">Tester</span><br><span class="muted" style="font-size:13px">${t.runs||1} test run${(t.runs||1)>1?'s':''} · last ${esc(fmtD(t.at))}</span></p>`).join(''):'<p class="muted">No test runs yet. Tests made with '+TESTERS.map(esc).join(' or ')+' land here.</p>'}</div></div>`;
+ // respondents table
+ const qs=S2.q.filter(q=>q.t!=='email'),lab=v=>Array.isArray(v)?v.join(', '):(v===undefined||v===''?'—':v);
+ const list=R.filter(r=>!qry||(r.email||'').includes(qry)).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+ h+=`<div class="rq"><h4>Who answered <small>tap a row to see all answers</small></h4><input class="srch" id="srch" type="search" placeholder="Search by email" value="${esc(qry)}" aria-label="Search by email">`;
+ if(!list.length)h+=`<p class="muted">${R.length?'No email matches that search.':'No real responses yet. Share the page to start collecting them.'}</p>`;
+ else{h+=`<table class="tbl"><thead><tr><th>Date</th><th>Email</th><th class="hm">Who</th><th class="hm">Area</th><th style="text-align:right">Likely</th></tr></thead><tbody>`;
+  list.forEach((r,i)=>{const id=r.email+r.at;h+=`<tr class="r" data-i="${esc(id)}"><td class="d">${esc(fmtD(r.at))}</td><td class="e">${esc(r.email||'—')}</td><td class="hm">${esc(lab(r.who))}</td><td class="hm">${esc(lab(r.area))}</td><td class="n">${esc(lab(r.likely))}</td></tr>`;
+   if(open1===id)h+=`<tr class="x"><td colspan="5"><div class="ans">${qs.map(q=>`<p><span>${esc(q.h)}</span>${q.u&&r[q.id]!==undefined?q.u:''}${esc(lab(r[q.id]))}</p>`).join('')}<p><span>First answered</span>${esc(fmtD(r.firstAt||r.at))}</p></div></td></tr>`});
+  h+='</tbody></table>'}
+ h+='</div>';
+ // charts per question
+ if(R.length)for(const q of S2.q){
+  if(q.t==='email')continue;
+  if(q.t==='text'){const cm=R.filter(r=>r[q.id]);h+=`<div class="rq"><h4>Comments <small>${cm.length}</small></h4>${cm.map(r=>`<p style="margin:8px 0">“${esc(r[q.id])}”<br><span class="muted" style="font-size:12.5px">${esc(r.email)} · ${esc(fmtD(r.at))}</span></p>`).join('')||'<p class="muted">None yet.</p>'}</div>`;continue}
+  if(q.t==='slider'||q.t==='scale'){const v=R.map(r=>+r[q.id]).filter(n=>!isNaN(n)).sort((a,b)=>a-b);const med=v.length?v[v.length>>1]:0;h+=`<div class="rq"><h4>${esc(q.h)}</h4><span class="big">${q.u||''}${avg(v).toFixed(1)}</span> <span class="muted">average · median ${q.u||''}${med}</span></div>`;continue}
+  const cnt={};q.o.forEach(o=>cnt[o]=0);R.forEach(r=>[].concat(r[q.id]||[]).forEach(v=>cnt[v]=(cnt[v]||0)+1));
+  h+=`<div class="rq"><h4>${esc(q.h)}</h4>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="rrow"><span>${esc(k)}</span><span class="b"><i style="width:${n/R.length*100}%"></i></span><span>${Math.round(n/R.length*100)}%</span></div>`).join('')}</div>`;
+ }
+ $('#rbody').innerHTML=h;
+ $$('#rbody tr.r').forEach(tr=>tr.onclick=()=>{open1=open1===tr.dataset.i?null:tr.dataset.i;drawRes(msg)});
+ const sr=$('#srch');if(sr)sr.oninput=()=>{qry=sr.value.trim().toLowerCase();const p=sr.selectionStart;drawRes(msg);const n=$('#srch');n.focus();n.setSelectionRange(p,p)};
+}
+$$('#rtabs button').forEach(b=>b.onclick=()=>{$$('#rtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));rKey=b.dataset.r;open1=null;drawRes('')});
+$('#copyCsv').onclick=async()=>{const S2=Object.values(SURVEYS).find(s=>s.key===rKey);const cols=['at','firstAt','tester','runs',...S2.q.map(q=>q.id)];const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(',')].concat(rows[rKey].map(r=>cols.map(c=>cell([].concat(r[c]??'').join('; '))).join(','))).join('\n');try{await navigator.clipboard.writeText(csv);$('#copyCsv').textContent='Copied'}catch(e){$('#copyCsv').textContent='Copy blocked'}setTimeout(()=>$('#copyCsv').textContent='Copy as CSV',1600)};
+
+/* ---------- routing ---------- */
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='need-help'||h==='earn'){if(!sv.classList.contains('open')||S!==SURVEYS[h])open(h)}else if(sv.classList.contains('open'))close();
+ const res=$('#res');if(h==='results'){res.classList.add('open');document.body.style.overflow='hidden';loadResults()}else if(res.classList.contains('open')){res.classList.remove('open');document.body.style.overflow=''}
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
