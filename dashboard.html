@@ -68,7 +68,7 @@ h1{font:800 clamp(26px,4vw,38px)/1.05 Archivo,sans-serif;font-stretch:115%;margi
 .gate .err{color:#ff6b6b;min-height:22px;margin-top:12px;font-size:14px}
 .gate.out{display:none}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}.grid2,.ans{grid-template-columns:minmax(0,1fr)}
-.tbl thead{display:none}.tbl tr.r{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid #eee}.tbl tr.r td{border:0;padding:2px 4px}.tbl tr.r td.e{grid-column:1/-1}.tbl tr.r td.hm{display:none}.tbl tr.r td.n{grid-row:1;grid-column:2}.tbl tr.r td.n:before{content:'Likely ';font-weight:500;color:#777}
+.tbl thead{display:none}.tbl tr.r{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid #eee}.tbl tr.r td{border:0;padding:2px 4px}.tbl tr.r td.e{grid-column:1/-1}.tbl tr.r td.hm{display:none}.tbl tr.r td.n{grid-row:1;grid-column:2}.tbl tr.r td.n:before{content:'Test ';font-weight:500;color:#777}
 .row{grid-template-columns:minmax(0,1fr) 3em}.row .b{grid-column:1/-1;order:3}}
 </style>
 </head>
@@ -83,11 +83,13 @@ h1{font:800 clamp(26px,4vw,38px)/1.05 Archivo,sans-serif;font-stretch:115%;margi
 </main>
 <script>
 (function(){
+var DOG=['Under €5','€5–10','€10–15','€15–20','More than €20'],PARCEL=['Under €3','€3–5','€5–8','€8–12','More than €12'];
 var Q={
- req:[['who','Which best describes you?'],['area','Where in Amsterdam do you live?'],['needs','Needed help with (last 3 months)'],['solved','How they solved it last time'],['freq','How often they would post a task'],['pay','What they would pay for a 20-min task','€'],['trust','What would make them trust a helper'],['worry','Biggest worry'],['likely','How likely to use TASKO (1-10)','#'],['comment','Comments','txt']],
- work:[['who','Which best describes you?'],['area','Where in Amsterdam do you live?'],['tasks','Tasks they would do'],['hours','Hours per week available'],['when','When they are free'],['minpay','Minimum pay for a 20-min task','€'],['dist','How far they would go'],['now','How they earn extra money today'],['likely','How likely to sign up as a tasker (1-10)','#'],['comment','Comments','txt']]
+ req:[['who','Which best describes you?'],['area','Where in Amsterdam do you live?'],['needs','Needed help with (last 3 months)'],['solved','How they solved it last time'],['freq','How often they would post a task'],['pay_dog','What they would pay: dog walk, 30 min','',DOG.concat(["I wouldn't pay for this","I don't have a dog"])],['pay_parcel','What they would pay: parcel pick-up','',PARCEL.concat(["I wouldn't pay for this"])],['trust','What would make them trust a helper'],['test','Would post a real task in the test phase','',['Yes','Maybe','No']],['src','Where they came from'],['comment','Comments','txt']],
+ work:[['who','Which best describes you?'],['area','Where in Amsterdam do you live?'],['tasks','Tasks they would do'],['hours','Hours per week available'],['when','When they are free'],['minpay_dog','Minimum in pocket: dog walk, 30 min','',DOG.concat(["I wouldn't do this"])],['minpay_parcel','Minimum in pocket: parcel pick-up','',PARCEL.concat(["I wouldn't do this"])],['verify','Would upload an ID to get verified','',['Yes','Only if I understand why','No']],['test','Would do a real paid task in the test phase','',['Yes','Maybe','No']],['src','Where they came from'],['comment','Comments','txt']]
 };
-var MULTI={needs:1,trust:1,tasks:1,when:1,now:1};
+var MULTI={needs:1,trust:1,tasks:1,when:1};
+function mode(R,k,order){var c={};R.forEach(function(r){var v=String(r[k]||'');if(order.indexOf(v)!==-1)c[v]=(c[v]||0)+1});var best='–',n=0;order.forEach(function(o){if((c[o]||0)>n){n=c[o];best=o}});return best}
 var D={req:[],work:[]},K='req',open1=null,qry='';
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -98,9 +100,9 @@ function nums(R,k){return R.map(function(r){return parseFloat(r[k])}).filter(fun
 function draw(){
  var ALL=D[K],R=ALL.filter(function(r){return !r.tester}),T=ALL.filter(function(r){return r.tester});
  $('#cReq').textContent=D.req.filter(function(r){return !r.tester}).length;$('#cWork').textContent=D.work.filter(function(r){return !r.tester}).length;
- var today=dk(new Date().toISOString()),lk=nums(R,'likely'),pk=K==='req'?'pay':'minpay',pv=nums(R,pk);
- var nps=lk.length?Math.round((lk.filter(function(n){return n>=9}).length-lk.filter(function(n){return n<=6}).length)/lk.length*100):'–';
- var h='<div class="kpis"><div class="kpi"><b>'+R.length+'</b><span>real responses</span></div><div class="kpi"><b>'+R.filter(function(r){return dk(r.last)===today}).length+'</b><span>today</span></div><div class="kpi"><b>'+(lk.length?avg(lk).toFixed(1):'–')+'</b><span>likely to use (1–10)</span></div><div class="kpi"><b>'+nps+'</b><span>NPS</span></div><div class="kpi"><b>'+(pv.length?'€'+avg(pv).toFixed(1):'–')+'</b><span>'+(K==='req'?'avg price willing to pay':'avg minimum pay')+'</span></div></div>';
+ var today=dk(new Date().toISOString()),yes=R.filter(function(r){return r.test==='Yes'}).length,maybe=R.filter(function(r){return r.test==='Maybe'}).length,em=R.filter(function(r){return r.email}).length;
+ var pct=function(n){return R.length?Math.round(n/R.length*100)+'%':'–'},dogMode=mode(R,K==='req'?'pay_dog':'minpay_dog',DOG);
+ var h='<div class="kpis"><div class="kpi"><b>'+R.length+'</b><span>real responses</span></div><div class="kpi"><b>'+R.filter(function(r){return dk(r.last)===today}).length+'</b><span>today</span></div><div class="kpi"><b>'+em+'</b><span>left their email</span></div><div class="kpi"><b>'+pct(yes)+'</b><span>would join the test ('+pct(yes+maybe)+' incl. maybe)</span></div><div class="kpi"><b>'+esc(dogMode)+'</b><span>'+(K==='req'?'most common price for a dog walk':'most common minimum for a dog walk')+'</span></div></div>';
  var days=[],i;for(i=13;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);days.push(d)}
  var per=days.map(function(d){var k=dk(d.toISOString());return [d,R.filter(function(r){return dk(r.first)===k}).length,k===today]}),mx=Math.max.apply(null,[1].concat(per.map(function(p){return p[1]})));
  h+='<div class="grid2"><div class="card"><h2>New responses per day <small>last 14 days</small></h2><div class="days">'+per.map(function(p){return '<div class="'+(p[2]?'t':'')+'" title="'+esc(p[0].toDateString())+': '+p[1]+'"><b>'+(p[1]||'')+'</b><i style="height:'+(p[1]/mx*70)+'%"></i>'+p[0].getDate()+'</div>'}).join('')+'</div></div>';
@@ -108,17 +110,17 @@ function draw(){
  var list=R.filter(function(r){return !qry||String(r.email).indexOf(qry)!==-1}).sort(function(a,b){return String(b.last).localeCompare(String(a.last))});
  h+='<div class="card"><h2>Who answered <small>tap a row to see all answers</small></h2><input class="srch" id="srch" type="search" placeholder="Search by email" value="'+esc(qry)+'" aria-label="Search by email">';
  if(!list.length)h+='<p class="muted">'+(R.length?'No email matches that search.':'No real responses yet. Share the site to start collecting them.')+'</p>';
- else{h+='<table class="tbl"><thead><tr><th>Date</th><th>Email</th><th class="hm">Who</th><th class="hm">Area</th><th style="text-align:right">Likely</th></tr></thead><tbody>';
-  list.forEach(function(r){var id=r.email;h+='<tr class="r" data-i="'+esc(id)+'"><td class="d">'+esc(fmt(r.last))+'</td><td class="e">'+esc(r.email)+'</td><td class="hm">'+esc(r.who||'—')+'</td><td class="hm">'+esc(r.area||'—')+'</td><td class="n">'+esc(r.likely===''?'—':r.likely)+'</td></tr>';
-   if(open1===id)h+='<tr class="x"><td colspan="5"><div class="ans">'+Q[K].map(function(q){var v=r[q[0]];return '<p><span>'+esc(q[1])+'</span>'+(q[2]==='€'&&v!==''?'€':'')+esc(v===''||v==null?'—':v)+'</p>'}).join('')+'<p><span>First answered</span>'+esc(fmt(r.first))+'</p><p><span>Times answered</span>'+esc(r.runs||1)+'</p></div></td></tr>'});
+ else{h+='<table class="tbl"><thead><tr><th>Date</th><th>Email</th><th class="hm">Who</th><th class="hm">Area</th><th style="text-align:right">Test phase</th></tr></thead><tbody>';
+  list.forEach(function(r){var id=r.first+'|'+r.email;h+='<tr class="r" data-i="'+esc(id)+'"><td class="d">'+esc(fmt(r.last))+'</td><td class="e">'+(r.email?esc(r.email):'<span class="muted">no email</span>')+'</td><td class="hm">'+esc(r.who||'—')+'</td><td class="hm">'+esc(r.area||'—')+'</td><td class="n">'+esc(r.test||'—')+'</td></tr>';
+   if(open1===id)h+='<tr class="x"><td colspan="5"><div class="ans">'+Q[K].map(function(q){var v=r[q[0]];return '<p><span>'+esc(q[1])+'</span>'+esc(v===''||v==null?'—':v)+'</p>'}).join('')+'<p><span>First answered</span>'+esc(fmt(r.first))+'</p><p><span>Times answered</span>'+esc(r.runs||1)+'</p></div></td></tr>'});
   h+='</tbody></table>'}
  h+='</div>';
  if(R.length)Q[K].forEach(function(q){
   var k=q[0];
-  if(q[2]==='txt'){var cm=R.filter(function(r){return r[k]});h+='<div class="card"><h2>Comments <small>'+cm.length+'</small></h2>'+(cm.map(function(r){return '<p style="margin:8px 0">“'+esc(r[k])+'”<br><span class="muted" style="font-size:12.5px">'+esc(r.email)+' · '+esc(fmt(r.last))+'</span></p>'}).join('')||'<p class="muted">None yet.</p>')+'</div>';return}
+  if(q[2]==='txt'){var cm=R.filter(function(r){return r[k]});h+='<div class="card"><h2>Comments <small>'+cm.length+'</small></h2>'+(cm.map(function(r){return '<p style="margin:8px 0">“'+esc(r[k])+'”<br><span class="muted" style="font-size:12.5px">'+esc(r.email||'no email')+' · '+esc(fmt(r.last))+'</span></p>'}).join('')||'<p class="muted">None yet.</p>')+'</div>';return}
   if(q[2]==='€'||q[2]==='#'){var v=nums(R,k).sort(function(a,b){return a-b}),med=v.length?v[v.length>>1]:0;h+='<div class="card"><h2>'+esc(q[1])+'</h2><span class="big">'+(q[2]==='€'?'€':'')+avg(v).toFixed(1)+'</span> <span class="muted">average · median '+(q[2]==='€'?'€':'')+med+'</span></div>';return}
-  var cnt={};R.forEach(function(r){var vals=MULTI[k]?String(r[k]||'').split(', '):[String(r[k]||'')];vals.filter(Boolean).forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
-  var rows=Object.keys(cnt).map(function(x){return [x,cnt[x]]}).sort(function(a,b){return b[1]-a[1]});
+  var cnt={};R.forEach(function(r){var vals=MULTI[k]?String(r[k]||'').split('; '):[String(r[k]||(k==='src'?'direct link':''))];vals.filter(Boolean).forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
+  var rows=Object.keys(cnt).map(function(x){return [x,cnt[x]]});if(q[3]){rows=q[3].map(function(o){return [o,cnt[o]||0]})}else rows.sort(function(a,b){return b[1]-a[1]});
   h+='<div class="card"><h2>'+esc(q[1])+(MULTI[k]?' <small>more than one answer allowed</small>':'')+'</h2>'+rows.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><span class="b"><i style="width:'+(x[1]/R.length*100)+'%"></i></span><span>'+Math.round(x[1]/R.length*100)+'%</span></div>'}).join('')+'</div>';
  });
  $('#body').innerHTML=h;

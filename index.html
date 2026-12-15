@@ -156,14 +156,14 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
     <div>
       <span class="pill"><i></i>Coming soon in Amsterdam · help us shape it</span>
       <h1><span><b>Your time.</b></span><span><b>Your tasks.</b></span><span><b>Your money.</b></span></h1>
-      <p class="lead">TASKO connects people who need small everyday tasks done with people nearby who are happy to do them. Walk a dog, pick up a parcel, carry a sofa up three Amsterdam stairs.</p>
+      <p class="lead">TASKO connects people who need small everyday tasks done with people nearby who are happy to do them. Walk a dog, pick up a parcel, carry a few boxes up three Amsterdam stairs.</p>
       <div class="cta">
         <a class="btn lime" href="#join">Take the 2-minute survey <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="#how">See how it works</a>
       </div>
       <div class="facts">
         <div><strong>15–30 min</strong>per task</div>
-        <div><strong>5</strong>launch categories</div>
+        <div><strong>4</strong>launch categories</div>
         <div><strong>Nearby</strong>same neighbourhood</div>
       </div>
     </div>
@@ -238,7 +238,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .tasks{background:var(--k)}
 .tasks .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:46px}
 .tasks .top p{color:#bdbdbd;max-width:26em;margin:0}
-.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tc{position:relative;border-radius:26px;background:var(--k3);padding:24px 20px 22px;min-height:290px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s;cursor:default}
 .tc:hover{transform:translateY(-10px);background:#191f10;border-color:rgba(182,255,46,.5)}
 .tc .ill{height:120px;display:grid;place-items:center;margin-bottom:auto}
@@ -247,12 +247,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .tc h3{font-size:20px;margin:18px 0 6px}
 .tc p{color:#a8a8a8;font-size:14px;margin:0 0 14px}
 .tc .pr{display:inline-flex;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(182,255,46,.12);color:var(--lime);font-weight:700;font-size:14px}
-@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tc:last-child{grid-column:1/-1}}
+@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="tasks band" id="tasks">
   <div class="wrap">
-    <div class="top rv"><h2>What can you ask for?</h2><p>We're launching with five everyday categories. Prices are our first guess — your survey answers will tell us if they're right.</p></div>
+    <div class="top rv"><h2>What can you ask for?</h2><p>We're launching with four everyday categories. Prices are our first guess — your survey answers will tell us if they're right.</p></div>
     <div class="tgrid" id="tgrid"></div>
   </div>
 </section>
@@ -290,7 +290,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
         <svg class="bigic" viewBox="0 0 88 88" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="8" width="44" height="72" rx="10"/><path d="M44 30v24M32 42h24"/></svg>
         <h3>I need help</h3>
         <p>Tell us which tasks you'd hand off, how often, and what a fair price looks like to you.</p>
-        <span class="go"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Start survey · 11 questions</span>
+        <span class="go"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Start survey · 10 questions</span>
         <span class="blob"></span>
       </button>
       <button class="side b rv" data-open="earn">
@@ -298,7 +298,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
         <svg class="bigic" viewBox="0 0 88 88" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="34"/><path d="M54 30c-3-4-7-5-11-5-8 0-13 6-13 19s5 19 13 19c4 0 8-1 11-5M24 40h22M24 50h22"/></svg>
         <h3>I want to earn</h3>
         <p>Tell us which tasks you'd take on, when you're free and what pay would make it worth it.</p>
-        <span class="go"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Start survey · 11 questions</span>
+        <span class="go"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Start survey · 10 questions</span>
         <span class="blob"></span>
       </button>
     </div>
@@ -504,8 +504,8 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbwm0OnR4VrV2XnCVDQVf9cIJ
 
 /* ---------- content ---------- */
 const AREAS=['Centrum','West','Zuid','Oost','Noord','Nieuw-West','Zuidoost','Outside Amsterdam'];
-const CATS=['Dog walking / pet care','Parcel pick-up & delivery','Moving & lifting','Garden & plant care','Second-hand swaps','Groceries & errands','Cleaning','Something else'];
-const SAMPLE=[['Walk Luna in Vondelpark','Vondelpark · 25 min',12,'dog','vondel'],['Water plants on a houseboat','Keizersgracht · 20 min',10,'leaf','keizers'],['Pick up a parcel at PostNL','Kinkerstraat · 15 min',8,'box','kinker'],['Carry a sofa up 3 floors','Stadhouderskade · 30 min',25,'home','pijp'],['Swap: bike lights for a lamp','Negen Straatjes · 10 min',0,'swap','negen'],['Help hang two paintings','Spiegelgracht · 20 min',15,'home','spiegel'],['Groceries from Albert Heijn','Amstel · 20 min',9,'box','magere'],['Return a parcel near the Rijks','Museumplein · 15 min',6,'box','rijks']];
+const CATS=['Dog walking / pet care','Parcel pick-up & delivery','Carry help (boxes, bags, stairs)','Garden & plant care','Swap a favour (no money)','Groceries & errands','Cleaning','Something else'];
+const SAMPLE=[['Walk Luna in Vondelpark','Vondelpark · 25 min',12,'dog','vondel'],['Water plants on a houseboat','Keizersgracht · 20 min',10,'leaf','keizers'],['Pick up a parcel at PostNL','Kinkerstraat · 15 min',8,'box','kinker'],['Carry boxes up 3 floors','Stadhouderskade · 30 min',12,'home','pijp'],['Walk Max along the canals','Negen Straatjes · 20 min',10,'dog','negen'],['Help hang two paintings','Spiegelgracht · 20 min',15,'home','spiegel'],['Groceries from Albert Heijn','Amstel · 20 min',9,'box','magere'],['Return a parcel near the Rijks','Museumplein · 15 min',6,'box','rijks']];
 const MAP={"u":[232,307],"r":{"vondel":[123,508,"M232 307 L232 316 L260 354 L274 368 L292 377 L297 386 L174 439 L172 444 L191 491 L176 497 L173 491 L167 488 L123 508"],"rijks":[370,408,"M232 307 L232 316 L260 354 L274 368 L290 377 L319 377 L335 381 L348 392 L356 394 L370 408"],"keizers":[519,294,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L322 320 L328 339 L336 348 L435 422 L450 408 L459 414 L512 422 L539 301 L537 298 L519 294"],"pijp":[640,516,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L322 320 L328 339 L336 348 L357 362 L393 393 L400 395 L440 424 L475 453 L489 458 L494 482 L501 490 L504 501 L504 518 L508 522 L634 536 L652 534 L651 519 L640 516"],"magere":[721,321,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L322 320 L328 339 L336 348 L357 362 L393 393 L400 395 L440 424 L475 453 L492 456 L501 451 L516 464 L521 464 L525 460 L538 463 L577 461 L589 467 L660 475 L692 468 L698 449 L706 439 L712 424 L714 412 L699 361 L700 352 L694 330 L721 321"],"kinker":[107,179,"M232 307 L226 307 L208 290 L205 274 L208 239 L199 214 L173 186 L167 175 L165 162 L156 159 L110 180 L107 179"],"negen":[410,110,"M232 307 L226 307 L208 290 L205 274 L207 231 L211 228 L219 229 L227 237 L235 239 L237 235 L296 202 L305 194 L323 186 L352 167 L357 167 L394 143 L393 135 L409 122 L410 110"],"spiegel":[440,366,"M232 307 L232 316 L244 329 L251 328 L276 310 L286 329 L292 332 L317 314 L331 343 L396 395 L402 396 L414 379 L453 385 L457 371 L440 366"]}};
 const ICON={
  dog:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 52c0-12 10-20 22-20h10l8-10 6 4-2 10 10 6-4 8H64v22H54V64H36v12H26V60"/><circle cx="66" cy="40" r="2" fill="#b6ff2e"/><path d="M22 52l-8-6"/></svg>',
@@ -513,37 +513,38 @@ const ICON={
  home:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 46 48 18l34 28M24 38v40h48V38"/><rect x="40" y="54" width="16" height="24"/></svg>',
  leaf:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 74C20 40 44 20 78 18c2 34-18 58-52 56z"/><path d="M22 74 56 40"/></svg>',
  swap:'<svg viewBox="0 0 96 96" fill="none" stroke="#b6ff2e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 36h52l-12-12M76 60H24l12 12"/></svg>'};
-const TASKS=[['dog','Walk someone\'s dog','A quick lap around the park while the owner is in class or at work.','€8–15'],['box','Pick up or move packages','Missed delivery? Someone nearby grabs it from the pick-up point.','€5–10'],['home','Help at home & small moves','Carry boxes, assemble furniture, survive the Amsterdam stairs.','€15–30'],['leaf','Take care of the garden','Water plants, rake leaves, look after the balcony while you travel.','€8–15'],['swap','Swap between individuals','Trade things you no longer use with people in your area.','Free / small fee']];
+const TASKS=[['dog','Walk someone\'s dog','A quick lap around the park while the owner is in class or at work.','€8–15'],['box','Pick up or move packages','Missed delivery? Someone nearby grabs it from the pick-up point.','€5–10'],['home','Carry help','Carry boxes, bags or a suitcase up the Amsterdam stairs. About 30 minutes.','€10–15'],['leaf','Take care of the garden','Water plants, rake leaves, look after the balcony while you travel.','€8–15']];
 const STEPS={
  req:[['Post a task','Describe what you need, where and when. It takes less than a minute.','phone'],['Someone nearby accepts','A verified person in your neighbourhood picks it up — often within minutes.','people'],['Get it done, pay in-app','The task is completed and the helper gets paid. You both leave a review.','check']],
  work:[['Spot a task on the map','See small paid tasks around you, with the price shown upfront.','phone'],['Accept and do it','Most tasks take 15–30 minutes. Fit them between lectures or shifts.','people'],['Get paid, build reputation','Money lands in your account and good reviews unlock better tasks.','check']]};
 const SICON={phone:'<svg class="big" viewBox="0 0 130 130" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".08"><rect x="38" y="16" width="54" height="98" rx="12"/><path d="M65 50v30M50 65h30"/></svg>',people:'<svg class="big" viewBox="0 0 130 130" fill="none" stroke="#000" stroke-width="5" opacity=".08"><circle cx="50" cy="48" r="16"/><circle cx="88" cy="54" r="12"/><path d="M20 104c4-20 18-30 30-30s26 10 30 30M76 90c6-10 22-12 34 4"/></svg>',check:'<svg class="big" viewBox="0 0 130 130" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".08"><circle cx="65" cy="65" r="44"/><path d="M46 66l13 13 26-28"/></svg>'};
 
+const DOG=['Under €5','€5–10','€10–15','€15–20','More than €20'];
+const PARCEL=['Under €3','€3–5','€5–8','€8–12','More than €12'];
+const FINAL={id:'final',t:'final',k:'Last step',h:'Want early access? Leave your email.',s:'Optional. We only use it to invite you to TASKO and share what we learn. No spam.'};
 const SURVEYS={
  'need-help':{key:'req',light:false,q:[
-  {id:'email',t:'email',k:'Before we start',h:'What\'s your email?',s:'We only use it to invite you to TASKO and share what we learn. No spam.'},
   {id:'who',t:'single',k:'About you',h:'Which best describes you?',o:['University student','Working professional','Parent','Retired','Other']},
   {id:'area',t:'single',k:'About you',h:'Where in Amsterdam do you live?',o:AREAS},
-  {id:'needs',t:'multi',k:'Your needs',h:'In the last 3 months, which of these did you need help with?',s:'Pick all that apply.',o:CATS},
-  {id:'solved',t:'single',k:'Your needs',h:'The last time, how did you solve it?',o:['Did it myself','Asked a friend or neighbour','Paid a company or app','Didn\'t get it done']},
+  {id:'needs',t:'multi',k:'Your needs',h:'In the last 3 months, which of these did you need help with?',s:'Pick all that apply.',o:CATS.filter(c=>c!=='Something else').concat(['Something else','None of these']),none:'None of these'},
+  {id:'solved',t:'single',k:'Your needs',h:'The last time, how did you solve it?',o:['Did it myself','Asked a friend or neighbour','Paid a company or app','Didn\'t get it done','Doesn\'t apply to me']},
   {id:'freq',t:'single',k:'Using TASKO',h:'How often would you post a task?',o:['Every week','1–3 times a month','A few times a year','Probably never']},
-  {id:'pay',t:'slider',k:'Price',h:'What would you pay for a typical 20-minute task?',min:0,max:40,v:10,u:'€'},
+  {id:'pay_dog',t:'single',k:'Price',h:'What would you pay for someone to walk a dog for 30 minutes?',o:DOG.concat(['I wouldn\'t pay for this','I don\'t have a dog'])},
+  {id:'pay_parcel',t:'single',k:'Price',h:'What would you pay for someone to pick up a parcel at a nearby pick-up point and bring it to your door?',o:PARCEL.concat(['I wouldn\'t pay for this'])},
   {id:'trust',t:'multi',k:'Trust',h:'What would make you comfortable letting someone you don\'t know help you?',s:'Pick up to three.',max:3,o:['Verified ID','Ratings & reviews','Payment held until done','Insurance for damage','Verified student badge','Chat before accepting']},
-  {id:'worry',t:'single',k:'Trust',h:'What\'s your biggest worry about an app like this?',o:['Safety & strangers','Quality of the work','Price too high','Nobody available when I need it','No real worry']},
-  {id:'likely',t:'scale',k:'Your verdict',h:'How likely are you to use TASKO when it launches?'},
-  {id:'comment',t:'text',k:'Last one',h:'Anything else you\'d like to tell us?',s:'Optional. Ideas, doubts, a task you\'d post tomorrow…'}]},
+  {id:'test',t:'single',k:'Test phase',h:'Would you post a real task during our test phase in your neighbourhood?',o:['Yes','Maybe','No']},
+  FINAL]},
  'earn':{key:'work',light:true,q:[
-  {id:'email',t:'email',k:'Before we start',h:'What\'s your email?',s:'We only use it to invite you to TASKO and share what we learn. No spam.'},
   {id:'who',t:'single',k:'About you',h:'Which best describes you?',o:['University student','Working part-time','Between jobs','Retired','Other']},
   {id:'area',t:'single',k:'About you',h:'Where in Amsterdam do you live?',o:AREAS},
   {id:'tasks',t:'multi',k:'Tasks',h:'Which tasks would you happily do?',s:'Pick all that apply.',o:CATS},
   {id:'hours',t:'single',k:'Availability',h:'How many hours a week could you spend on tasks?',o:['Less than 2','2–5 hours','5–10 hours','More than 10']},
   {id:'when',t:'multi',k:'Availability',h:'When are you usually free?',s:'Pick all that apply.',o:['Weekday mornings','Weekday afternoons','Weekday evenings','Weekends']},
-  {id:'minpay',t:'slider',k:'Pay',h:'What\'s the minimum you\'d accept for a 20-minute task?',min:0,max:40,v:10,u:'€'},
-  {id:'dist',t:'single',k:'Distance',h:'How far would you go for a task?',o:['Walking distance (10 min)','A short bike ride (15 min)','Anywhere in the city']},
-  {id:'now',t:'multi',k:'Today',h:'How do you earn extra money today?',s:'Pick all that apply.',o:['Delivery apps','Temp-work apps','Babysitting / tutoring','Hospitality job','Nothing yet']},
-  {id:'likely',t:'scale',k:'Your verdict',h:'How likely are you to sign up as a tasker at launch?'},
-  {id:'comment',t:'text',k:'Last one',h:'Anything else you\'d like to tell us?',s:'Optional. Ideas, doubts, the kind of task you\'d love to do…'}]}
+  {id:'minpay_dog',t:'single',k:'Pay',h:'What\'s the minimum you\'d want in your pocket for walking a dog for 30 minutes?',s:'After any app fees.',o:DOG.concat(['I wouldn\'t do this'])},
+  {id:'minpay_parcel',t:'single',k:'Pay',h:'What\'s the minimum you\'d want in your pocket for picking up a parcel nearby and delivering it?',s:'After any app fees.',o:PARCEL.concat(['I wouldn\'t do this'])},
+  {id:'verify',t:'single',k:'Trust',h:'Would you upload an ID to get verified as a helper?',o:['Yes','Only if I understand why','No']},
+  {id:'test',t:'single',k:'Test phase',h:'Would you do a real paid task during our test phase in your neighbourhood?',o:['Yes','Maybe','No']},
+  FINAL]}
 };
 
 /* ---------- landing ---------- */
@@ -620,7 +621,7 @@ $$('[data-open]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.open});
 $('#close').onclick=close;
 
 const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;let lastEmail='';
-function valid(q){const a=ans[q.id];if(q.t==='multi')return Array.isArray(a)&&a.length>0;if(q.t==='text'||q.t==='slider')return true;if(q.t==='email')return EMRE.test(a||'');return a!==undefined}
+function valid(q){const a=ans[q.id];if(q.t==='multi')return Array.isArray(a)&&a.length>0;if(q.t==='text'||q.t==='slider')return true;if(q.t==='email')return EMRE.test(a||'');if(q.t==='final')return !ans.email||EMRE.test(ans.email);return a!==undefined}
 const OKB=q=>`<button class="btn lime okb" id="okb"${valid(q)?'':' disabled'}>OK <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`;
 function render(dir){
  const q=S.q[idx],n=S.q.length;
@@ -631,6 +632,7 @@ function render(dir){
  if(q.t==='slider'){if(ans[q.id]===undefined)ans[q.id]=q.v;body=`<div class="sl"><output id="out">${q.u}${ans[q.id]}</output><input type="range" id="rng" min="${q.min}" max="${q.max}" value="${ans[q.id]}" aria-label="${esc(q.h)}"><div class="ends"><span>${q.u}${q.min}</span><span>${q.u}${q.max}+</span></div></div>`}
  if(q.t==='email'){body=`<input class="fld" id="em" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" value="${esc(ans[q.id]||'')}" aria-label="Email">`+OKB(q)}
  if(q.t==='text'){body=`<textarea class="fld" id="cm" rows="4" placeholder="Type here (optional)" aria-label="Comment">${esc(ans[q.id]||'')}</textarea>`}
+ if(q.t==='final'){body=`<input class="fld" id="em" type="email" inputmode="email" placeholder="you@example.com (optional)" autocomplete="email" value="${esc(ans.email||'')}" aria-label="Email (optional)"><textarea class="fld" id="cm" rows="3" placeholder="Anything else? Ideas, doubts, a task you have in mind… (optional)" aria-label="Comment (optional)">${esc(ans.comment||'')}</textarea>`}
  if(q.t==='multi'||q.t==='slider')body+=OKB(q);
  $('#q').className='q '+(dir||'');void $('#q').offsetWidth;
  $('#q').innerHTML=`<div class="kind">${esc(q.k)}</div><h3 id="qtitle">${esc(q.h)}</h3><p class="hint">${esc(q.s||(q.t==='single'?'Pick one.':q.t==='scale'?'1 = not at all, 10 = definitely.':q.t==='slider'?'Drag to set an amount.':''))}</p>${body}<div class="err" id="err" role="alert"></div>`;
@@ -641,21 +643,22 @@ function render(dir){
 function bind(q){
  $$('#q .opt').forEach(b=>b.onclick=()=>{
   const v=q.t==='scale'?+b.dataset.v:b.dataset.v;
-  if(q.t==='multi'){let a=ans[q.id]||[];if(a.includes(v))a=a.filter(x=>x!==v);else{if(q.max&&a.length>=q.max){$('#err').textContent='You can pick up to '+q.max+'.';return}a=[...a,v]}ans[q.id]=a;$('#err').textContent='';b.setAttribute('aria-pressed',a.includes(v));b.querySelector('.k').textContent=a.includes(v)?'✓':''}
+  if(q.t==='multi'){let a=ans[q.id]||[];if(a.includes(v))a=a.filter(x=>x!==v);else{if(q.none)a=v===q.none?[]:a.filter(x=>x!==q.none);if(q.max&&a.length>=q.max){$('#err').textContent='You can pick up to '+q.max+'.';return}a=[...a,v]}ans[q.id]=a;$('#err').textContent='';$$('#q .opt').forEach(x=>{const on=a.includes(x.dataset.v);x.setAttribute('aria-pressed',on);x.querySelector('.k').textContent=on?'✓':''})}
   else{ans[q.id]=v;$$('#q .opt').forEach(x=>x.setAttribute('aria-pressed',x===b));setTimeout(next,320)}
   const ok=$('#okb');if(ok)ok.disabled=!valid(q);
  });
  const r=$('#rng');if(r){const upd=()=>{ans[q.id]=+r.value;$('#out').textContent=q.u+r.value+(+r.value>=q.max?'+':'');r.style.setProperty('--p',(r.value-q.min)/(q.max-q.min)*100+'%');$('#out').style.transform='scale(1.06)';setTimeout(()=>$('#out').style.transform='',150)};r.oninput=upd;upd()}
- const em=$('#em');if(em){em.oninput=()=>{ans[q.id]=em.value.trim();$('#okb').disabled=!valid(q);$('#err').textContent=''};em.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();next()}}}
- const cm=$('#cm');if(cm)cm.oninput=()=>{ans[q.id]=cm.value.trim()};
+ const em=$('#em');if(em){const key=q.t==='final'?'email':q.id;em.oninput=()=>{ans[key]=em.value.trim();const o=$('#okb');if(o)o.disabled=!valid(q);$('#err').textContent=''};em.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();next()}}}
+ const cm=$('#cm');if(cm)cm.oninput=()=>{ans[q.t==='final'?'comment':q.id]=cm.value.trim()};
  const ok=$('#okb');if(ok)ok.onclick=next;
 }
 async function next(){
- const q=S.q[idx];if(!valid(q)){if(q.t==='email')$('#err').textContent='Enter a full email address, like name@example.com.';return}
- if(q.t==='email')lastEmail=ans[q.id];
+ const q=S.q[idx];if(!valid(q)){if(q.t==='email'||q.t==='final')$('#err').textContent='Enter a full email address, like name@example.com, or leave it empty.';return}
+ if(q.t==='final'&&ans.email)lastEmail=ans.email;
  if(idx<S.q.length-1){idx++;render('enter');return}
  $('#next').disabled=true;$('#next').textContent='Sending…';
- const data={...ans,at:new Date().toISOString()};
+ const src=(new URLSearchParams(location.search).get('src')||'').slice(0,40);
+ const data={...ans,src,version:2,at:new Date().toISOString()};
  const ok=await save(S.key,data);
  finish(ok);
 }
@@ -665,7 +668,7 @@ function finish(ok){
  $('#q').className='q enter';
  $('#q').innerHTML=`<div class="done"><div class="badge"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You're in. Thank you!</h3><p>${ok?'Your answers were saved. ':''}Every response helps us decide what TASKO should be. Share it with a friend — the more answers, the better we build.</p><div class="row"><button class="btn lime" id="other">${other[1]}</button><button class="btn ghost" id="share" style="color:inherit">Copy link to share</button></div><p class="err" id="shareMsg" style="color:inherit"></p></div>`;
  $('#other').onclick=()=>{location.hash=other[0];open(other[0])};
- $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('#shareMsg').textContent='Link copied.'}catch(e){$('#shareMsg').textContent='Copy the address from your browser bar.'}};
+ $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);$('#shareMsg').textContent='Link copied.'}catch(e){$('#shareMsg').textContent='Copy the address from your browser bar.'}};
  confetti();
 }
 $('#next').onclick=next;
@@ -718,7 +721,7 @@ function drawRes(msg){
  h+='</div>';
  // charts per question
  if(R.length)for(const q of S2.q){
-  if(q.t==='email')continue;
+  if(q.t==='email'||q.t==='final')continue;
   if(q.t==='text'){const cm=R.filter(r=>r[q.id]);h+=`<div class="rq"><h4>Comments <small>${cm.length}</small></h4>${cm.map(r=>`<p style="margin:8px 0">“${esc(r[q.id])}”<br><span class="muted" style="font-size:12.5px">${esc(r.email)} · ${esc(fmtD(r.at))}</span></p>`).join('')||'<p class="muted">None yet.</p>'}</div>`;continue}
   if(q.t==='slider'||q.t==='scale'){const v=R.map(r=>+r[q.id]).filter(n=>!isNaN(n)).sort((a,b)=>a-b);const med=v.length?v[v.length>>1]:0;h+=`<div class="rq"><h4>${esc(q.h)}</h4><span class="big">${q.u||''}${avg(v).toFixed(1)}</span> <span class="muted">average · median ${q.u||''}${med}</span></div>`;continue}
   const cnt={};q.o.forEach(o=>cnt[o]=0);R.forEach(r=>[].concat(r[q.id]||[]).forEach(v=>cnt[v]=(cnt[v]||0)+1));
