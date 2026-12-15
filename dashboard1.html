@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<title>TASKO responses</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--lime:#b6ff2e;--lime2:#8fdc00;--paper:#f3f4ee;--g:#6b6b6b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--paper);color:#111;font:15px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{background:#000;color:#fff;padding:18px max(4vw,16px)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.lg{display:flex;align-items:center;gap:8px;font:900 20px Archivo,sans-serif;font-stretch:125%}
+.lg small{font:600 13px Archivo,sans-serif;font-stretch:100%;color:#9a9a9a;margin-left:6px}
+.btn{min-height:42px;padding:0 16px;border-radius:999px;border:0;font:700 14px Archivo,sans-serif;cursor:pointer;background:var(--lime);color:#000;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #333}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+h1{font:800 clamp(26px,4vw,38px)/1.05 Archivo,sans-serif;font-stretch:115%;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--g);margin:0 0 18px;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #000;background:transparent;color:#000;font:700 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#000;color:var(--lime)}
+.tabs em{font-style:normal;opacity:.6;margin-left:4px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#000;color:#fff;border-radius:20px;padding:16px 18px}
+.kpi:first-child{background:var(--lime);color:#000}
+.kpi b{display:block;font:900 clamp(26px,3vw,36px)/1.1 Archivo,sans-serif;font-stretch:115%;white-space:nowrap}
+.kpi span{font-size:13px;opacity:.75}
+.card{background:#fff;border-radius:22px;padding:20px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h2 small{font-weight:500;color:#777;font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.days{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:6px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:#777}
+.days i{display:block;width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:#000;min-height:2px}
+.days div.t i{background:var(--lime2)}
+.days b{font-size:11px;color:#111}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;color:#777;font-weight:600;padding:8px 10px;border-bottom:1px solid #eee}
+.tbl td{padding:11px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.tbl tr.r{cursor:pointer}.tbl tr.r:hover td{background:#fafaf5}
+.tbl td.n{text-align:right;white-space:nowrap;font-weight:700}
+.tbl td.d{white-space:nowrap;color:#555}
+.tbl td.e{font-weight:600;overflow-wrap:anywhere}
+.tbl tr.x td{background:#fafaf5;padding:6px 10px 16px}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 20px;font-size:13.5px}
+.ans p{margin:0}.ans span{display:block;color:#777;font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--lime);color:#000;font-size:11.5px;font-weight:800;margin-left:6px;vertical-align:1px}
+.srch{width:100%;max-width:320px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #ddd;font:16px Archivo,sans-serif;background:#fff;color:#111;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:14px;margin:6px 0}
+.row .b{height:14px;border-radius:9px;background:#eee;overflow:hidden}
+.row .b i{display:block;height:100%;background:#000;border-radius:9px}
+.row span:last-child{text-align:right;font-weight:700}
+.big{font:900 40px Archivo,sans-serif;font-stretch:120%}
+.muted{color:#666}
+.msg{padding:40px 0;text-align:center;color:#666}
+.gate{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:grid;place-items:center;padding:20px}
+.gate form{width:100%;max-width:360px;text-align:center}
+.gate h2{font:800 28px Archivo,sans-serif;font-stretch:115%;margin:18px 0 6px}
+.gate p{color:#9a9a9a;margin:0 0 22px;font-size:14px}
+.gate input[type=password]{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #333;background:#121212;color:#fff;font:18px Archivo,sans-serif;text-align:center;letter-spacing:.1em}
+.gate .btn{width:100%;justify-content:center;min-height:52px;margin-top:12px;font-size:16px}
+.gate label{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:#bbb}
+.gate .err{color:#ff6b6b;min-height:22px;margin-top:12px;font-size:14px}
+.gate.out{display:none}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:first-child{grid-column:1/-1}.grid2,.ans{grid-template-columns:minmax(0,1fr)}
+.tbl thead{display:none}.tbl tr.r{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid #eee}.tbl tr.r td{border:0;padding:2px 4px}.tbl tr.r td.e{grid-column:1/-1}.tbl tr.r td.hm{display:none}.tbl tr.r td.n{grid-row:1;grid-column:2}.tbl tr.r td.n:before{content:'Test ';font-weight:500;color:#777}
+.row{grid-template-columns:minmax(0,1fr) 3em}.row .b{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><form id="gform" autocomplete="off"><svg width="44" height="52" viewBox="0 0 22 26"><path d="M13 0 0 15h8l-2 11L22 10h-9z" fill="#b6ff2e"/></svg><h2>TASKO responses</h2><p>Enter the password to see the survey responses.</p><input type="password" id="pw" placeholder="Password" aria-label="Password" autofocus><button class="btn" type="submit" id="go">Open dashboard</button><label><input type="checkbox" id="rem" checked> Remember on this device</label><div class="err" id="gerr" role="alert"></div></form></div>
+<div class="top"><div class="in"><div class="lg"><svg width="20" height="24" viewBox="0 0 22 26"><path d="M13 0 0 15h8l-2 11L22 10h-9z" fill="#b6ff2e"/></svg>TASKO<small>Survey responses</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="refresh">Refresh</button><button class="btn gh" id="lock">Lock</button><a class="btn gh" id="sheetLink" href="#" target="_blank" rel="noopener">Open raw data</a></div></div></div>
+<main>
+  <h1 id="title">Survey responses</h1>
+  <p class="sub" id="sub">Private to you. Testers are kept apart and never counted.</p>
+  <div class="tabs" id="tabs"><button aria-pressed="true" data-k="req">Requesters <em id="cReq"></em></button><button aria-pressed="false" data-k="work">Taskers <em id="cWork"></em></button></div>
+  <div id="body"></div>
+</main>
+<script>
+(function(){
+var DOG=['Under €5','€5–10','€10–15','€15–20','More than €20'],PARCEL=['Under €3','€3–5','€5–8','€8–12','More than €12'];
+var Q={
+ req:[['who','Which best describes you?'],['area','Where in Amsterdam do you live?'],['needs','Needed help with (last 3 months)'],['solved','How they solved it last time'],['freq','How often they would post a task'],['pay_dog','What they would pay: dog walk, 30 min','',DOG.concat(["I wouldn't pay for this","I don't have a dog"])],['pay_parcel','What they would pay: parcel pick-up','',PARCEL.concat(["I wouldn't pay for this"])],['trust','What would make them trust a helper'],['test','Would post a real task in the test phase','',['Yes','Maybe','No']],['src','Where they came from'],['comment','Comments','txt']],
+ work:[['who','Which best describes you?'],['area','Where in Amsterdam do you live?'],['tasks','Tasks they would do'],['hours','Hours per week available'],['when','When they are free'],['minpay_dog','Minimum in pocket: dog walk, 30 min','',DOG.concat(["I wouldn't do this"])],['minpay_parcel','Minimum in pocket: parcel pick-up','',PARCEL.concat(["I wouldn't do this"])],['verify','Would upload an ID to get verified','',['Yes','Only if I understand why','No']],['test','Would do a real paid task in the test phase','',['Yes','Maybe','No']],['src','Where they came from'],['comment','Comments','txt']]
+};
+var MULTI={needs:1,trust:1,tasks:1,when:1};
+function mode(R,k,order){var c={};R.forEach(function(r){var v=String(r[k]||'');if(order.indexOf(v)!==-1)c[v]=(c[v]||0)+1});var best='–',n=0;order.forEach(function(o){if((c[o]||0)>n){n=c[o];best=o}});return best}
+var D={req:[],work:[]},K='req',open1=null,qry='';
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dk(iso){var d=new Date(iso);if(isNaN(d))return '';return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmt(iso){var d=new Date(iso);return isNaN(d)?'—':d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0}
+function nums(R,k){return R.map(function(r){return parseFloat(r[k])}).filter(function(n){return !isNaN(n)})}
+function draw(){
+ var ALL=D[K],R=ALL.filter(function(r){return !r.tester}),T=ALL.filter(function(r){return r.tester});
+ $('#cReq').textContent=D.req.filter(function(r){return !r.tester}).length;$('#cWork').textContent=D.work.filter(function(r){return !r.tester}).length;
+ var today=dk(new Date().toISOString()),yes=R.filter(function(r){return r.test==='Yes'}).length,maybe=R.filter(function(r){return r.test==='Maybe'}).length,em=R.filter(function(r){return r.email}).length;
+ var pct=function(n){return R.length?Math.round(n/R.length*100)+'%':'–'},dogMode=mode(R,K==='req'?'pay_dog':'minpay_dog',DOG);
+ var h='<div class="kpis"><div class="kpi"><b>'+R.length+'</b><span>real responses</span></div><div class="kpi"><b>'+R.filter(function(r){return dk(r.last)===today}).length+'</b><span>today</span></div><div class="kpi"><b>'+em+'</b><span>left their email</span></div><div class="kpi"><b>'+pct(yes)+'</b><span>would join the test ('+pct(yes+maybe)+' incl. maybe)</span></div><div class="kpi"><b>'+esc(dogMode)+'</b><span>'+(K==='req'?'most common price for a dog walk':'most common minimum for a dog walk')+'</span></div></div>';
+ var days=[],i;for(i=13;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+ var per=days.map(function(d){var k=dk(d.toISOString());return [d,R.filter(function(r){return dk(r.first)===k}).length,k===today]}),mx=Math.max.apply(null,[1].concat(per.map(function(p){return p[1]})));
+ h+='<div class="grid2"><div class="card"><h2>New responses per day <small>last 14 days</small></h2><div class="days">'+per.map(function(p){return '<div class="'+(p[2]?'t':'')+'" title="'+esc(p[0].toDateString())+': '+p[1]+'"><b>'+(p[1]||'')+'</b><i style="height:'+(p[1]/mx*70)+'%"></i>'+p[0].getDate()+'</div>'}).join('')+'</div></div>';
+ h+='<div class="card"><h2>Testers <small>not counted in the results</small></h2>'+(T.length?T.map(function(t){return '<p style="margin:6px 0"><b>'+esc(t.email)+'</b><span class="tag">Tester</span><br><span class="muted" style="font-size:13px">'+(t.runs||1)+' test run'+((t.runs||1)>1?'s':'')+' · last '+esc(fmt(t.last))+'</span></p>'}).join(''):'<p class="muted">No test runs yet.</p>')+'</div></div>';
+ var list=R.filter(function(r){return !qry||String(r.email).indexOf(qry)!==-1}).sort(function(a,b){return String(b.last).localeCompare(String(a.last))});
+ h+='<div class="card"><h2>Who answered <small>tap a row to see all answers</small></h2><input class="srch" id="srch" type="search" placeholder="Search by email" value="'+esc(qry)+'" aria-label="Search by email">';
+ if(!list.length)h+='<p class="muted">'+(R.length?'No email matches that search.':'No real responses yet. Share the site to start collecting them.')+'</p>';
+ else{h+='<table class="tbl"><thead><tr><th>Date</th><th>Email</th><th class="hm">Who</th><th class="hm">Area</th><th style="text-align:right">Test phase</th></tr></thead><tbody>';
+  list.forEach(function(r){var id=r.first+'|'+r.email;h+='<tr class="r" data-i="'+esc(id)+'"><td class="d">'+esc(fmt(r.last))+'</td><td class="e">'+(r.email?esc(r.email):'<span class="muted">no email</span>')+'</td><td class="hm">'+esc(r.who||'—')+'</td><td class="hm">'+esc(r.area||'—')+'</td><td class="n">'+esc(r.test||'—')+'</td></tr>';
+   if(open1===id)h+='<tr class="x"><td colspan="5"><div class="ans">'+Q[K].map(function(q){var v=r[q[0]];return '<p><span>'+esc(q[1])+'</span>'+esc(v===''||v==null?'—':v)+'</p>'}).join('')+'<p><span>First answered</span>'+esc(fmt(r.first))+'</p><p><span>Times answered</span>'+esc(r.runs||1)+'</p></div></td></tr>'});
+  h+='</tbody></table>'}
+ h+='</div>';
+ if(R.length)Q[K].forEach(function(q){
+  var k=q[0];
+  if(q[2]==='txt'){var cm=R.filter(function(r){return r[k]});h+='<div class="card"><h2>Comments <small>'+cm.length+'</small></h2>'+(cm.map(function(r){return '<p style="margin:8px 0">“'+esc(r[k])+'”<br><span class="muted" style="font-size:12.5px">'+esc(r.email||'no email')+' · '+esc(fmt(r.last))+'</span></p>'}).join('')||'<p class="muted">None yet.</p>')+'</div>';return}
+  if(q[2]==='€'||q[2]==='#'){var v=nums(R,k).sort(function(a,b){return a-b}),med=v.length?v[v.length>>1]:0;h+='<div class="card"><h2>'+esc(q[1])+'</h2><span class="big">'+(q[2]==='€'?'€':'')+avg(v).toFixed(1)+'</span> <span class="muted">average · median '+(q[2]==='€'?'€':'')+med+'</span></div>';return}
+  var cnt={};R.forEach(function(r){var vals=MULTI[k]?String(r[k]||'').split('; '):[String(r[k]||(k==='src'?'direct link':''))];vals.filter(Boolean).forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
+  var rows=Object.keys(cnt).map(function(x){return [x,cnt[x]]});if(q[3]){rows=q[3].map(function(o){return [o,cnt[o]||0]})}else rows.sort(function(a,b){return b[1]-a[1]});
+  h+='<div class="card"><h2>'+esc(q[1])+(MULTI[k]?' <small>more than one answer allowed</small>':'')+'</h2>'+rows.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><span class="b"><i style="width:'+(x[1]/R.length*100)+'%"></i></span><span>'+Math.round(x[1]/R.length*100)+'%</span></div>'}).join('')+'</div>';
+ });
+ $('#body').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('tr.r'),function(tr){tr.onclick=function(){open1=open1===tr.getAttribute('data-i')?null:tr.getAttribute('data-i');draw()}});
+ var s=$('#srch');if(s)s.oninput=function(){qry=s.value.trim().toLowerCase();var p=s.selectionStart;draw();var n=$('#srch');n.focus();n.setSelectionRange(p,p)};
+}
+Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(x){x.setAttribute('aria-pressed',String(x===b))});K=b.getAttribute('data-k');open1=null;draw()}});
+var API='https://script.google.com/macros/s/AKfycbxAHjx1TSj5dZVM0WVNI-CQEddBiAWO0thftUWaOnI06B_gJn_ZbzW37oEozOo-opKSYA/exec';
+var PW='';
+function store(){try{return window.localStorage}catch(e){return null}}
+function load(first){
+ if(!PW)return;
+ $('#refresh').textContent='Loading…';if(first){$('#go').textContent='Checking…';$('#go').disabled=true}
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'dashboard',password:PW})})
+ .then(function(r){return r.json()})
+ .then(function(res){
+  $('#refresh').textContent='Refresh';$('#go').textContent='Open dashboard';$('#go').disabled=false;
+  if(!res||res.denied||res.locked){
+   PW='';var st=store();if(st)try{st.removeItem('taskoDashPw')}catch(e){}
+   $('#gate').classList.remove('out');$('#pw').value='';
+   $('#gerr').textContent=res&&res.locked?'Too many wrong attempts. Try again in 10 minutes.':'Wrong password.';return}
+  if(first&&$('#rem').checked){var s=store();if(s)try{s.setItem('taskoDashPw',PW)}catch(e){}}
+  $('#gate').classList.add('out');$('#gerr').textContent='';
+  D=res.data;$('#sheetLink').href=res.sheetUrl;$('#sub').textContent='Private: password protected. Testers are kept apart and never counted. Updated '+fmt(new Date().toISOString())+'.';draw();
+ })
+ .catch(function(){$('#refresh').textContent='Refresh';$('#go').textContent='Open dashboard';$('#go').disabled=false;$('#gerr').textContent='Couldn\'t reach the server. Check your connection and try again.'});
+}
+$('#gform').onsubmit=function(e){e.preventDefault();var v=$('#pw').value;if(!v){$('#gerr').textContent='Enter the password.';return}PW=v;load(true)};
+$('#refresh').onclick=function(){load(false)};
+$('#lock').onclick=function(){PW='';var st=store();if(st)try{st.removeItem('taskoDashPw')}catch(e){}D={req:[],work:[]};$('#body').innerHTML='';$('#gate').classList.remove('out');$('#pw').value='';$('#gerr').textContent=''};
+(function(){var st=store(),v=null;if(st)try{v=st.getItem('taskoDashPw')}catch(e){}if(v){PW=v;load(true)}})();
+setInterval(function(){if(PW)load(false)},120000);
+})();
+</script>
+</body>
+</html>
